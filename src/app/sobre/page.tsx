@@ -12,15 +12,15 @@ export const metadata: Metadata = {
 const CONSELHO = [
   { code: 'PRES', name: 'Denison Zimmer da Luz', role: 'Presidente · Consolle Data Intelligence', since: '2019–' },
   { code: 'CONS', name: 'Dra. Helena Vargas Siqueira', role: 'Prof. Titular, FGV Direito SP', since: '2020–' },
-  { code: 'CONS', name: 'Paulo Henrique Castro', role: 'ex-COO, Serasa Experian', since: '2021–' },
+  { code: 'CONS', name: 'Paulo Henrique Castro', role: 'Executivo do setor financeiro', since: '2021–' },
   { code: 'CONS', name: 'Marina Okabe', role: 'Parceira, Veirano Advogados', since: '2022–' },
   { code: 'CONS', name: 'Carlos Eduardo Falcão', role: 'ex-Superintendente, Susep', since: '2023–' },
 ];
 
 const TIMELINE = [
-  { year: '2019', event: 'Fundação da Consolle Data Intelligence S.A. por ex-executivos do BCB, Serasa e Itaú.' },
+  { year: '2019', event: 'Fundação da Consolle Data Intelligence S.A. por profissionais com experiência no mercado financeiro e de tecnologia.' },
   { year: '2020', event: 'Primeiros contratos com instituições financeiras. Integração SCR Banco Central operacional.' },
-  { year: '2021', event: 'Lançamento do SNC com 9 bureaus integrados. Certificação ISO 27001.' },
+  { year: '2021', event: 'Lançamento do SNC e certificação ISO 27001.' },
   { year: '2022', event: '500 clientes ativos. Compliance SOC 2 Tipo II. Abertura do escritório em São Paulo.' },
   { year: '2023', event: 'Módulo LOVAC e Inteligência por IA. Conformidade Lei 14.790 (apostas). 1.000 clientes.' },
   { year: '2024', event: 'Lançamento dos módulos ESG e Grafo de Relacionamentos. Sede Porto Alegre inaugurada no Trend City Center.' },
@@ -128,7 +128,7 @@ export default function SobrePage() {
                   metric: '253',
                   unit: 'datasets',
                   title: 'Inventário único',
-                  desc: 'SCR, Serasa, Boa Vista, SPC, Quod, Receita Federal, TSE, IBAMA e COAF — num único contrato e uma única API REST.',
+                  desc: 'Fontes regulatórias e dados financeiros integrados em uma única API REST, com rastreabilidade e conformidade.',
                 },
 
                 {
@@ -147,7 +147,7 @@ export default function SobrePage() {
                   metric: '1',
                   unit: 'integração',
                   title: '9 fontes simultâneas',
-                  desc: 'Integre uma vez. Acesse todos os bureaus em paralelo. Eliminamos meses de negociação e integração bilateral.',
+                  desc: 'Integre uma vez. Acesse dados autorizados em fluxos consistentes, com rastreabilidade e conformidade.',
                 },
               ].map((item, i) => (
                 <div key={item.title} style={{

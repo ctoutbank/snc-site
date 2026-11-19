@@ -9,7 +9,7 @@ const METRICS = [
   {
     label: 'Redução de Inadimplência',
     value: '-35%',
-    desc: 'Impacto médio medido em redes de varejo físico com a unificação de bureaus no crediário.',
+    desc: 'Impacto médio medido em redes de varejo físico com fluxos integrados de análise.',
   },
   {
     label: 'Velocidade de Resposta',
@@ -26,7 +26,7 @@ export function SuperscoreMetrics() {
         <h2 style={{ color: '#fff' }}>Impacto real na <span className="it" style={{ color: '#8a94a3' }}>última linha.</span></h2>
         <div className="aside" style={{ color: '#8a94a3' }}>
           Métricas consolidadas de operações que migraram do modelo tradicional
-          monobureau para a inteligência SuperScore.
+          para a inteligência SuperScore.
         </div>
       </div>
 

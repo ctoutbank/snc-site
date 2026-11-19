@@ -18,10 +18,10 @@ import { SuperscoreSection } from '@/components/superscore-section';
 export const metadata: Metadata = {
   title: 'SNC — Sistema Nacional de Conformidade',
   description:
-    'A infraestrutura decisiva da conformidade no Brasil. 253 datasets de 9 bureaus oficiais em uma única camada operacional de decisão.',
+    'Infraestrutura de dados e conformidade no Brasil. 253 datasets integrados em uma camada operacional de apoio à decisão.',
   openGraph: {
     title: 'SNC — Sistema Nacional de Conformidade',
-    description: '253 datasets. 9 bureaus. Uma única camada de decisão.',
+    description: '253 datasets. Dados integrados em uma única camada operacional.',
     images: [{ url: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1200&q=80', width: 1200, height: 630 }],
   },
 };

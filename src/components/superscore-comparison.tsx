@@ -6,8 +6,8 @@ import { motion } from 'framer-motion';
 export function SuperscoreComparison() {
   const data = [
     {
-      trad: 'Consultas fragmentadas em múltiplos bureaus.',
-      super: 'Consolidação inteligente de todos os bureaus.',
+      trad: 'Informações dispersas em fluxos separados.',
+      super: 'Organização de dados em um fluxo operacional.',
     },
     {
       trad: 'Cinco contratos, cinco logins, cinco SLAs',
@@ -27,7 +27,7 @@ export function SuperscoreComparison() {
     <section className="snc-sec" style={{ padding: '70px 28px', background: 'var(--snc-paper)' }}>
       <div className="snc-sec-head" style={{ marginBottom: 48 }}>
         <div className="num">§ A ESCOLHA</div>
-        <h2>Bureaus vendem <span className="it">silos.</span><br />O SuperScore entrega <span className="it">resposta.</span></h2>
+        <h2>Dados dispersos criam <span className="it">complexidade.</span><br />O SuperScore organiza a <span className="it">análise.</span></h2>
         <div className="aside">
           A diferença fundamental entre gerenciar múltiplos fornecedores brutos e operar
           com uma camada de inteligência unificada.

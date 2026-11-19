@@ -9,8 +9,8 @@ export function FontesSoberanas() {
       ],
     },
     {
-      label: 'Crédito & Bureaus',
-      sources: ['SPC Brasil', 'Serasa Experian', 'Boa Vista SCPC', 'Quod', 'PGFN', 'CVM'],
+      label: 'Dados financeiros',
+      sources: ['SCR · Banco Central', 'Cadastro Positivo', 'PGFN', 'CVM'],
     },
     {
       label: 'Reguladores',

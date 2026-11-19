@@ -5,9 +5,9 @@ import { motion } from 'framer-motion';
 
 export function SuperscoreVisual() {
   const nodes = [
-    { name: 'SERASA', angle: 0, label: 'Crédito', delay: 0 },
-    { name: 'BOA VISTA', angle: 60, label: 'Bureau', delay: 0.2 },
-    { name: 'SPC BRASIL', angle: 120, label: 'Varejo', delay: 0.4 },
+    { name: 'DADOS', angle: 0, label: 'Financeiros', delay: 0 },
+    { name: 'RISCO', angle: 60, label: 'Análise', delay: 0.2 },
+    { name: 'FONTES', angle: 120, label: 'Integradas', delay: 0.4 },
     { name: 'BANCO CENTRAL', angle: 180, label: 'SNC', delay: 0.6 },
     { name: 'JUSTIÇA', angle: 240, label: 'Processos', delay: 0.8 },
     { name: 'POLÍCIA', angle: 300, label: 'Segurança', delay: 1.0 },

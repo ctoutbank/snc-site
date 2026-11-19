@@ -59,9 +59,7 @@ export function HomeHero() {
 
         <div className="snc-hero-bottom">
           <div className="snc-hero-lede">
-            O SNC consolida 253 datasets de 9 bureaus oficiais em uma única camada operacional
-            de decisão — score de crédito, KYC, antifraude, due diligence e compliance regulatório
-            — disponível para instituições financeiras, governo e operadores regulados.
+            O SNC organiza dados regulatórios e financeiros em uma camada operacional de apoio à decisão, KYC, prevenção a fraudes, due diligence e conformidade — disponível para instituições financeiras, governo e operadores regulados.
             <div className="snc-hero-cta">
               <Link href="/plataforma" className="snc-btn snc-btn-primary">
                 Conhecer a plataforma →
@@ -83,7 +81,7 @@ export function HomeHero() {
             </div>
             <div className="s">
               <div className="n"><CountUp target={9} /></div>
-              <div className="l">Bureaus integrados</div>
+              <div className="l">Fontes de dados</div>
             </div>
             <div className="s">
               <div className="n">

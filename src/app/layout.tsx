@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     template: '%s · SNC',
   },
   description:
-    'A infraestrutura decisiva da conformidade no Brasil. 253 datasets de 9 bureaus oficiais em uma única camada operacional de decisão.',
+    'Infraestrutura de dados e conformidade no Brasil. 253 datasets integrados em uma camada operacional de apoio à decisão.',
   keywords: [
     'conformidade', 'compliance', 'KYC', 'antifraude', 'due diligence',
-    'bureaus de crédito', 'SPC', 'Serasa', 'Boa Vista', 'SCR', 'BACEN',
+    'dados financeiros', 'SCR', 'BACEN',
     'LGPD', 'PEP', 'score de crédito', 'datasets', 'API',
   ],
   icons: {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     siteName: 'SNC — Sistema Nacional de Conformidade',
     title: 'SNC — Sistema Nacional de Conformidade',
-    description: '253 datasets. 9 bureaus. Uma única camada de decisão.',
+    description: '253 datasets integrados em uma única camada operacional.',
     images: [{ url: '/snc-shield.png', width: 512, height: 512, alt: 'SNC' }],
   },
   robots: { index: true, follow: true },

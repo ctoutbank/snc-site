@@ -12,7 +12,7 @@ import { SuperscoreBenefits } from '@/components/superscore-benefits';
 
 export const metadata: Metadata = {
   title: 'SuperScore — Sistema Nacional de Conformidade | SNC',
-  description: 'Unificação inteligente de todos os bureaus e motor de IA para decisões de crédito instantâneas e precisas.',
+  description: 'Inteligência de dados para apoiar decisões responsáveis, com rastreabilidade e conformidade.',
 };
 
 export default function SuperscorePage() {
@@ -24,12 +24,12 @@ export default function SuperscorePage() {
 
         <div className="snc-trust">
           <div className="snc-trust-in">
-            <span className="lab">Bureaus Unificados</span>
+            <span className="lab">Fontes de informação</span>
             <div className="items">
               <span>SNC — BANCO CENTRAL</span>
-              <span>BOA VISTA SCPC</span>
-              <span>SPC BRASIL</span>
-              <span>SERASA EXPERIAN</span>
+              <span>Dados regulatórios</span>
+              <span>Informações financeiras</span>
+              <span>Registros oficiais</span>
             </div>
           </div>
         </div>
@@ -49,8 +49,7 @@ export default function SuperscorePage() {
                 O fim da <span className="it">fragmentação</span><br />na análise de dados.
               </h2>
               <p style={{ fontSize: 16, color: '#4a5662', lineHeight: 1.8, marginBottom: 24 }}>
-                Historicamente, a análise de crédito no Brasil exige a consulta individual a diversos bureaus,
-                gerando custos redundantes e decisões baseadas em dados parciais.
+                A análise de risco exige informações consistentes, atualizadas e rastreáveis, reunidas em fluxos operacionais eficientes.
               </p>
               <p style={{ fontSize: 16, color: '#4a5662', lineHeight: 1.8 }}>
                 O SuperScore resolve este gap através de uma camada de interoperabilidade que processa

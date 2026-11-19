@@ -49,7 +49,7 @@ export function SuperscoreHero() {
               <span className="seal">§</span>
               Sistema Nacional de Conformidade · SuperScore
             </span>
-            <span>Inteligência Multibureau</span>
+            <span>Inteligência de dados</span>
           </div>
           <div>ESTADO DA ARTE · 2026</div>
         </div>
@@ -61,9 +61,7 @@ export function SuperscoreHero() {
 
         <div className="snc-hero-bottom">
           <div className="snc-hero-lede">
-            Mais que um bureau. Uma camada de IA que unifica todos os bureaus e o histórico do Banco Central
-            em uma única resposta definitiva. Reduza a inadimplência com a visão mais
-            completa do mercado brasileiro.
+            Uma camada de inteligência que organiza informações regulatórias e financeiras para apoiar decisões responsáveis, com rastreabilidade e conformidade.
 
             <div className="snc-hero-cta">
               <Link href="/contato" className="snc-btn snc-btn-primary">
@@ -77,8 +75,8 @@ export function SuperscoreHero() {
 
           <div className="snc-hero-stats">
             <div className="s">
-              <div className="n"><CountUp target={4} /></div>
-              <div className="l">Bureaus Core</div>
+              <div className="n"><CountUp target={253} /></div>
+              <div className="l">Datasets integrados</div>
             </div>
             <div className="s">
               <div className="n"><CountUp target={200} suffix="ms" /></div>

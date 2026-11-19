@@ -6,7 +6,7 @@ import { DatasetsSection } from '@/components/datasets-section';
 export const metadata: Metadata = {
   title: 'Datasets — Biblioteca integral · 253 datasets',
   description:
-    '253 datasets de 9 bureaus integrados: SCR, Serasa, Boa Vista, SPC Brasil, Quod, Receita Federal, TSE, IBAMA e COAF. Disponíveis via API em regime LGPD-compliant.',
+    '253 datasets integrados: SCR, Receita Federal, TSE, IBAMA e COAF. Disponíveis via API com foco em rastreabilidade e conformidade.',
 };
 
 export default function DatasetsPage() {

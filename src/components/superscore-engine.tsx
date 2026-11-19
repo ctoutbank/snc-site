@@ -12,7 +12,7 @@ const STEPS = [
   {
     num: '02',
     title: 'Esse cliente vai pagar?',
-    desc: 'Análise de score e histórico unificado. Inteligência multibureau com dados do Banco Central e dos principais bureaus nacionais consolidados.',
+    desc: 'Análise de informações financeiras e histórico integrado com dados regulatórios autorizados.',
     icon: '±',
     url: '/plataforma/score-de-credito',
   },
@@ -39,8 +39,7 @@ export function SuperscoreEngine() {
         <div className="num">§ O MOTOR</div>
         <h2>A engenharia por trás da <span className="it">decisão.</span></h2>
         <div className="aside">
-          Como transformamos dados brutos de múltiplos bureaus em inteligência
-          acionável para sua operação de crédito.
+          Como organizamos dados autorizados em informações rastreáveis para apoiar sua operação.
         </div>
       </div>
 

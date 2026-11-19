@@ -21,10 +21,10 @@ export function SuperscoreSection() {
           <h2 style={{ fontSize: 'clamp(32px, 5vw, 48px)', lineHeight: 1.1 }}>
             SuperScore: <br />
             A <span className="it">inteligência decisiva</span> <br />
-            unificada em 4 bureaus.
+            integrada para decisões responsáveis.
           </h2>
           <p style={{ fontSize: 18, opacity: 0.8, maxWidth: 540 }}>
-            Unificamos Serasa, Boa Vista, SPC e SNC (Banco Central) em uma única camada de IA.
+            Integramos informações regulatórias e dados financeiros em uma camada de inteligência para apoiar decisões responsáveis.
             A solução definitiva para reduzir a inadimplência e acelerar decisões de crédito
             em milissegundos com precisão cirúrgica.
           </p>
@@ -47,8 +47,8 @@ export function SuperscoreSection() {
               <div className="snc-mono" style={{ fontSize: 9, textTransform: 'uppercase', color: '#8a94a3', letterSpacing: '0.1em' }}>Precisão</div>
             </div>
             <div>
-              <div style={{ fontSize: 24, fontFamily: "'Libre Caslon Text', serif", color: 'var(--snc-brass)' }}>4 Bureaus</div>
-              <div className="snc-mono" style={{ fontSize: 9, textTransform: 'uppercase', color: '#8a94a3', letterSpacing: '0.1em' }}>Unificação</div>
+              <div style={{ fontSize: 24, fontFamily: "'Libre Caslon Text', serif", color: 'var(--snc-brass)' }}>Fontes integradas</div>
+              <div className="snc-mono" style={{ fontSize: 9, textTransform: 'uppercase', color: '#8a94a3', letterSpacing: '0.1em' }}>Inteligência</div>
             </div>
           </div>
         </div>

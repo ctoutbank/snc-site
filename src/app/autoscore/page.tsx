@@ -292,7 +292,7 @@ export default function AutoScoreHubPage() {
               </h1>
               <p className="busca-desc-compact">
                 Consulte dados patrimoniais, restrições judiciais, histórico de leilão, precificação FIPE 
-                e análise veicular completa com base em fontes federais e bureaus de dados homologados.
+                e análise veicular completa com base em fontes federais e dados homologados.
               </p>
             </div>
 

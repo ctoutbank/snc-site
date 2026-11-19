@@ -34,7 +34,7 @@ const FEATURES = [
   {
     num: 'I',
     title: 'Fontes soberanas',
-    desc: 'BCB, Receita Federal, TSE, IBAMA, SICAR, COAF, Serasa, Boa Vista, Quod e SPC — sob contratos institucionais diretos, sem intermediários.',
+    desc: 'BCB, Receita Federal, TSE, IBAMA, SICAR e COAF — com rastreabilidade e integração por APIs.',
   },
   {
     num: 'II',
@@ -79,8 +79,8 @@ export function DatasetsSection() {
             <CountUp target={253} />
           </div>
           <div className="snc-ds-counter-label">
-            DATASETS INTEGRADOS — DE 9 BUREAUS OFICIAIS À Única CAMADA
-            OPERACIONAL DE DECISÃO DO PAÍS.
+            DATASETS INTEGRADOS EM UMA CAMADA
+            OPERACIONAL DE DADOS E CONFORMIDADE.
           </div>
           <p className="snc-ds-copy">
             Consolidamos as mais importantes fontes públicas e privadas em uma ampla malha coesa de APIs documentadas, e plataforma Co-Branded com SLA único, contrato único e faturamento único.

@@ -15,9 +15,9 @@ export const BENEFITS: SncBenefit[] = [
     title: 'Condição Coletiva',
     icon: '§',
     description: 'Preço de associado, não de varejo. Cada lojista tem seu acesso individual mas herda o poder de escala e negociação do grupo.',
-    fullDescription: 'O SuperScore foi desenhado para democratizar o acesso à tecnologia de elite para entidades de classe e associações comerciais. Ao invés de negociações individuais com bureaus, a associação centraliza o volume e transfere a economia diretamente para o associado.',
+    fullDescription: 'O SuperScore foi desenhado para democratizar o acesso à tecnologia de elite para entidades de classe e associações comerciais. A associação centraliza o acesso à plataforma e transfere os ganhos operacionais diretamente para o associado.',
     narrative: [
-      'Historicamente, as melhores tabelas de preço de bureaus de crédito eram reservadas apenas para grandes bancos e varejistas nacionais.',
+      'Historicamente, as melhores condições de acesso a dados eram reservadas apenas para grandes bancos e varejistas nacionais.',
       'O SNC inverte essa lógica através da Condição Coletiva: o volume de todos os associados é somado para garantir o menor custo unitário por consulta.',
       'Cada lojista mantém sua autonomia técnica e financeira, mas opera sob a "tabela VIP" da federação ou associação comercial.'
     ],

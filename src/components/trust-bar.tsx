@@ -1,9 +1,7 @@
 export function TrustBar() {
   const sources = [
     'Banco Central · SCR',
-    'Serasa Experian',
-    'Boa Vista SCPC',
-    'SPC Brasil',
+    'Dados financeiros',
     'Receita Federal',
     'TSE',
     'IBAMA / SICAR',

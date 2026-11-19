@@ -30,14 +30,14 @@ const DATASETS = [
     id: "02",
     titulo: "Protestos · Negativações",
     subtitulo: "Crédito · CPF / CNPJ",
-    descricao: "Consulta de protestos em cartório e negativações em bureaus de crédito.",
+    descricao: "Consulta de protestos em cartório e registros financeiros disponíveis.",
     campos: ["Protestos", "Valor", "Cartório", "Data", "Situação"],
     status: "breve" as const,
     href: "#",
     cor: "#5a6a7a",
     corBg: "rgba(90,106,122,0.05)",
     corBorder: "rgba(90,106,122,0.15)",
-    fonte: "CRC / Serasa",
+    fonte: "CRC / Cadastro Positivo",
     tipo: "CPF / CNPJ",
   },
   {
@@ -82,7 +82,7 @@ export default function DatasetsHubPage() {
               </h1>
               <p className="busca-desc-compact">
                 Consulte dados regulatórios, financeiros e patrimoniais de pessoas
-                físicas e jurídicas a partir de fontes oficiais e bureaus homologados.
+                físicas e jurídicas a partir de fontes oficiais e dados homologados.
               </p>
             </div>
 
