@@ -53,7 +53,7 @@ export default function SuperscorePage() {
               </p>
               <p style={{ fontSize: 16, color: '#4a5662', lineHeight: 1.8 }}>
                 O SuperScore resolve este gap através de uma camada de interoperabilidade que processa
-                registros negativos, protestos, ações judiciais e o histórico do Banco Central em milissegundos.
+                registros financeiros, protestos, ações judiciais e o histórico do Banco Central em milissegundos.
               </p>
             </div>
             <div className="snc-cert-img" style={{ background: 'var(--snc-navy)', borderRadius: 8, overflow: 'visible' }}>

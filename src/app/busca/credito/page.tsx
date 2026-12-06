@@ -5,9 +5,9 @@ import { BuscaPanel } from "@/components/busca-panel";
 import { BackButton } from "@/components/back-button";
 
 export const metadata: Metadata = {
-  title: "Consulta SCR Bacen + Score de Crédito — SNC",
+  title: "Consulta SCR Bacen + Score de Risco — SNC",
   description:
-    "Consulte a exposição de crédito no SCR Bacen e o Score de inadimplência para qualquer CPF. Dados oficiais do Banco Central em tempo real.",
+    "Consulte a exposição financeira no SCR Bacen e o Score de risco para qualquer CPF. Dados oficiais do Banco Central em tempo real.",
 };
 
 export default function BuscaPage() {
@@ -46,8 +46,8 @@ export default function BuscaPage() {
                 SCR <span className="it">Bacen</span> + <span style={{ color: "var(--ds-01)" }}>Score</span>
               </h1>
               <p className="busca-desc-compact">
-                Consulte a exposição de crédito no Sistema de Informações de Crédito do Banco Central
-                e o Score de inadimplência para qualquer CPF ou CNPJ.
+                Consulte a exposição financeira no Sistema de Informações de Crédito do Banco Central
+                e o Score de risco para qualquer CPF ou CNPJ.
               </p>
             </div>
 

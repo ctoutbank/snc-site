@@ -7,7 +7,7 @@ const METRICS = [
     desc: 'Redução drástica em chargeback após a implementação da camada antifraude do SuperScore.',
   },
   {
-    label: 'Redução de Inadimplência',
+    label: 'Redução de Perdas',
     value: '-35%',
     desc: 'Impacto médio medido em redes de varejo físico com fluxos integrados de análise.',
   },

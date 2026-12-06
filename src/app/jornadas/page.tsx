@@ -7,7 +7,7 @@ import { JOURNEYS } from '@/data/snc-data';
 export const metadata: Metadata = {
   title: 'Jornadas — 7 problemas de negócio',
   description:
-    'Sete jornadas temáticas que combinam módulos para resolver dores reais: crédito responsável, KYC digital, due diligence, prevenção de fraude e compliance.',
+    'Sete jornadas temáticas que combinam módulos para resolver dores reais: onboarding com risco controlado, KYC digital, due diligence, prevenção de fraude e compliance.',
 };
 
 export default function JornadasPage() {

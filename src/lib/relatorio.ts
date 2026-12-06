@@ -200,8 +200,8 @@ const baseMeta: Record<
     cor: "#4A8AB8",
   },
   credito: {
-    titulo: "SCR Bacen + Score de Crédito",
-    subtitulo: "Exposição de crédito no Banco Central e score de inadimplência.",
+    titulo: "SCR Bacen + Score de Risco",
+    subtitulo: "Exposição financeira no Banco Central e score de risco.",
     fonte: "DENATRAN / SENATRAN",
     cor: "#2BA84A",
   },

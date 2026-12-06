@@ -7,7 +7,7 @@ const EIXOS = [
     label: 'Ver módulos',
     title: 'Por ',
     titleItalic: 'produto.',
-    desc: 'Para áreas técnicas, ISOs e parceiros de integração. Navegue pelos 20 módulos organizados em cinco áreas temáticas — cadastro, crédito, fraude, inteligência empresarial e dados avançados.',
+    desc: 'Para áreas técnicas, ISOs e parceiros de integração. Navegue pelos 20 módulos organizados em cinco áreas temáticas — cadastro, risco, fraude, inteligência empresarial e dados avançados.',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
         <rect x="3" y="3" width="7" height="7" />
@@ -23,7 +23,7 @@ const EIXOS = [
     label: 'Ver jornadas',
     title: 'Por ',
     titleItalic: 'problema.',
-    desc: 'Para decisores que pensam em resultados, não em APIs. Sete jornadas temáticas combinam módulos para resolver dores reais: crédito responsável, KYC digital, due diligence, prevenção de fraude.',
+    desc: 'Para decisores que pensam em resultados, não em APIs. Sete jornadas temáticas combinam módulos para resolver dores reais: análise de risco, KYC digital, due diligence, prevenção de fraude.',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
         <path d="M3 12h18M3 6h18M3 18h12" />

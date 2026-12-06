@@ -367,7 +367,7 @@ export function BuscaPanel() {
             {/* ── Score ── */}
             <div className="snc-bloco" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", padding: "36px 32px" }}>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: COR_ACCENT, letterSpacing: "0.22em", textTransform: "uppercase" as const, marginBottom: 20 }}>
-                Score · Crédito
+                Score · Risco
               </div>
               <h3 style={{ fontFamily: "'Libre Caslon Text', serif", fontSize: 28, fontWeight: 400, color: "#fff", marginBottom: 28, lineHeight: 1.1 }}>
                 Indicador de<br /><em style={{ color: "#8a94a3" }}>Risco</em>

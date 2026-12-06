@@ -75,16 +75,16 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'score-de-credito-como-interpretar',
-    title: 'Score de Crédito',
+    title: 'Score de Risco',
     subtitle: 'Dados financeiros para decisões mais consistentes',
     date: '2026-04-03',
-    category: 'Crédito',
+    category: 'Risco',
     author: 'Equipe SNC',
     authorRole: 'Time de Análise de Risco',
     readTime: '8 min',
     excerpt: 'A análise responsável combina informações financeiras, contexto e sinais recentes para apoiar decisões mais consistentes.',
     content: [
-      'Ao avaliar uma solicitação de crédito, uma organização pode considerar diferentes informações financeiras e cadastrais. Uma pontuação de risco é apenas um dos elementos e deve ser interpretada dentro do contexto da decisão.',
+      'Ao avaliar uma solicitação, uma organização pode considerar diferentes informações financeiras e cadastrais. Uma pontuação de risco é apenas um dos elementos e deve ser interpretada dentro do contexto da decisão.',
       'Modelos de risco podem usar metodologias, períodos de observação e conjuntos de dados distintos. Por isso, uma mesma pontuação pode ter significados diferentes entre modelos; é importante conhecer os critérios e as limitações de cada análise.',
       'Tratar pontuações distintas como equivalentes pode levar a decisões inadequadas. A análise deve considerar a origem, a atualidade e as limitações das informações, além de permitir revisão quando necessário.',
       'Uma avaliação mais cuidadosa considera os dados financeiros em conjunto com outros elementos pertinentes, aplicando critérios transparentes e proporcionais à finalidade da análise.',
@@ -99,7 +99,7 @@ export const BLOG_POSTS: BlogPost[] = [
         'Permite configurar critérios de decisão adequados à política de cada organização',
       ],
     },
-    tags: ['Análise de risco', 'Crédito', 'Dados financeiros'],
+    tags: ['Análise de risco', 'Score de risco', 'Dados financeiros'],
   },
   {
     slug: 'due-diligence-digital-para-pj',
@@ -140,8 +140,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '7 min',
     excerpt: 'Existe um tipo de fraude em que o fraudador usa um CPF real misturado com informações inventadas. Essa combinação cria um perfil que parece legítimo e engana sistemas tradicionais de proteção.',
     content: [
-      'Existe um tipo de golpe que não usa documentos roubados. O fraudador pega um CPF real, geralmente de uma pessoa falecida ou de alguém que nunca usou crédito, e combina com um nome e endereço inventados. O resultado é um perfil que passa nas verificações básicas porque o CPF existe de verdade, mas a pessoa por trás dele não.',
-      'O que torna esse golpe especialmente difícil de detectar é que o fraudador não age na pressa. Ele abre uma conta, usa aos poucos, paga as faturas iniciais e vai construindo um histórico positivo. Pode levar meses até que ele esteja pronto para dar o golpe final, pedindo o máximo de crédito disponível e sumindo sem pagar.',
+      'Existe um tipo de golpe que não usa documentos roubados. O fraudador pega um CPF real, geralmente de uma pessoa falecida ou de alguém sem histórico financeiro, e combina com um nome e endereço inventados. O resultado é um perfil que passa nas verificações básicas porque o CPF existe de verdade, mas a pessoa por trás dele não.',
+      'O que torna esse golpe especialmente difícil de detectar é que o fraudador não age na pressa. Ele abre uma conta, usa aos poucos, paga as faturas iniciais e vai construindo um histórico positivo. Pode levar meses até que ele esteja pronto para dar o golpe final, pedindo o máximo de limite disponível e sumindo sem pagar.',
       'Detectar esse tipo de fraude exige olhar para vários sinais ao mesmo tempo. O CPF faz sentido com a idade e o histórico declarado? O celular e o computador usados no cadastro já apareceram em outros pedidos com dados diferentes? A velocidade e o padrão dos pedidos são compatíveis com o comportamento de uma pessoa real? Quando essas perguntas não têm respostas consistentes, há motivo para investigar mais.',
       'Existe também um outro tipo de fraude chamado de invasão de conta. Aqui, a conta foi aberta de forma legítima por uma pessoa real. Mas depois, alguém consegue acesso e começa a usar como se fosse ela. Esse tipo é mais difícil de detectar no momento do cadastro justamente porque a conta é genuína. A proteção mais eficaz é monitorar o comportamento depois do cadastro e identificar quando algo muda de forma suspeita.',
       'O custo médio de uma fraude desse tipo para as empresas é alto, e o problema vai além do dinheiro perdido. Há o trabalho de investigação, a provisão contábil e, em alguns casos, consequências legais por não ter detectado a tempo. Investir em prevenção custa consistentemente menos do que lidar com as consequências.',
@@ -196,8 +196,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min',
     excerpt: 'Muitas empresas têm uma base de clientes com poucas informações além do nome e CPF. Acrescentar dados externos a essa base pode abrir oportunidades que estavam invisíveis.',
     content: [
-      'A maioria das empresas conhece seus clientes de forma superficial. Tem o nome, o CPF, talvez um e-mail e o histórico de compras. Com essas informações, fica difícil saber se um cliente tem perfil para receber uma oferta de crédito, se seria bom candidato para um produto diferente ou se está em situação financeira delicada. Enriquecimento de base é o processo de acrescentar informações externas a esses registros para ver o cliente com mais clareza.',
-      'Um exemplo prático: uma financeira tem dois milhões de clientes ativos. Ao acrescentar estimativa de renda e pontuação de crédito ao cadastro de cada um, ela descobre que existem 180 mil clientes com ótimo perfil financeiro que nunca foram abordados para um empréstimo. Com essa informação, a campanha vai para as pessoas certas e a taxa de aprovação fica muito maior do que em uma ação genérica.',
+      'A maioria das empresas conhece seus clientes de forma superficial. Tem o nome, o CPF, talvez um e-mail e o histórico de compras. Com essas informações, fica difícil saber se um cliente tem perfil para receber uma oferta financeira, se seria bom candidato para um produto diferente ou se está em situação financeira delicada. Enriquecimento de base é o processo de acrescentar informações externas a esses registros para ver o cliente com mais clareza.',
+      'Um exemplo prático: uma financeira tem dois milhões de clientes ativos. Ao acrescentar estimativa de renda e pontuação de risco ao cadastro de cada um, ela descobre que existem 180 mil clientes com ótimo perfil financeiro que nunca foram abordados para um empréstimo. Com essa informação, a campanha vai para as pessoas certas e a taxa de aprovação fica muito maior do que em uma ação genérica.',
       'Outro uso muito comum é a reativação de clientes que pararam de comprar. Uma varejista com 500 mil clientes inativos usa o enriquecimento para descobrir quais ainda têm telefone e e-mail válidos, quais mudaram de cidade e quais passaram por mudanças financeiras recentes. Com isso, a comunicação vai para quem realmente tem chance de voltar a comprar, em vez de gastar dinheiro com toda a base.',
       'No mundo B2B, o enriquecimento serve para qualificar leads. Uma empresa que recebe formulários com apenas nome e CNPJ pode usar o enriquecimento para descobrir o tamanho da empresa, o setor de atuação, o número de funcionários e o faturamento estimado. Isso permite que o time comercial priorize os contatos com mais potencial em vez de tratar todos da mesma forma.',
       'O uso menos óbvio, mas muito relevante, é a verificação retroativa de compliance. Uma empresa que começou a verificar PEPs e sanções recentemente precisa checar também os clientes mais antigos que nunca passaram por esse processo. Com o enriquecimento em lote, é possível processar toda a carteira e identificar riscos que estavam invisíveis desde o cadastro.',
@@ -205,7 +205,7 @@ export const BLOG_POSTS: BlogPost[] = [
     sncRole: {
       title: 'Como o SNC atua neste tema',
       points: [
-        'Adiciona estimativa de renda, score de crédito e perfil de risco a qualquer base de CPFs',
+        'Adiciona estimativa de renda, score de risco e perfil financeiro a qualquer base de CPFs',
         'Enriquece bases de CNPJs com dados societários, faturamento estimado e situação fiscal',
         'Processa grandes volumes de registros em lote para verificações retroativas de compliance',
         'Atualiza dados de contato como telefone e e-mail para melhorar o alcance das campanhas',
@@ -225,21 +225,21 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'Aprovar um cliente hoje não significa que ele representa o mesmo nível de risco daqui a seis meses. A situação das pessoas muda, e as empresas precisam acompanhar essas mudanças.',
     content: [
       'A forma tradicional de gerenciar risco é: verifica o cliente na entrada, aprova ou recusa, e encerra o processo. O problema com essa abordagem é que ela parte de uma premissa errada. A situação financeira e o perfil de risco de uma pessoa mudam ao longo do tempo. Um cliente com histórico impecável pode perder o emprego, acumular dívidas em outras empresas ou passar por uma situação que aumenta significativamente o risco de não pagar.',
-      'Alguns sinais de alerta aparecem antes de a inadimplência acontecer de fato. Uma queda na pontuação de crédito, por exemplo, muitas vezes indica que a pessoa está se endividando em outros lugares. Se a empresa só descobre isso quando a conta já está atrasada, perdeu a janela de agir com antecedência. Com monitoramento contínuo, esse alerta chega a tempo de tomar uma atitude preventiva, como entrar em contato ou ajustar o limite de crédito.',
+      'Alguns sinais de alerta aparecem antes de o não pagamento acontecer de fato. Uma queda na pontuação de risco, por exemplo, muitas vezes indica que a pessoa está se endividando em outros lugares. Se a empresa só descobre isso quando a conta já está atrasada, perdeu a janela de agir com antecedência. Com monitoramento contínuo, esse alerta chega a tempo de tomar uma atitude preventiva, como entrar em contato ou ajustar o limite.',
       'Para empresas que trabalham com clientes PJ, há outro tipo de risco que pode aparecer depois do cadastro. Um fornecedor ou parceiro que estava limpo pode ter um sócio incluído em uma lista de sanções internacionais três meses depois da assinatura do contrato. Ou a empresa pode entrar em processo de recuperação judicial sem que isso apareça imediatamente nas verificações básicas. Monitoramento contínuo capta essas mudanças.',
       'Setor financeiro, seguradoras e outros setores regulados têm obrigação legal de atualizar periodicamente os dados dos clientes. Não basta fazer a verificação uma vez no início. A frequência de atualização depende do perfil do cliente e do que as regras do setor exigem, mas o processo precisa existir e ser documentado.',
-      'Empresas que implementaram monitoramento contínuo costumam relatar resultados concretos: menos inadimplência, porque as situações de risco são identificadas antes de virar problema, e mais segurança jurídica, porque há registro de que a empresa fez o acompanhamento que a lei exige. O custo do monitoramento é consistentemente menor do que o custo de lidar com as consequências de não ter feito.',
+      'Empresas que implementaram monitoramento contínuo costumam relatar resultados concretos: menos perdas, porque as situações de risco são identificadas antes de virar problema, e mais segurança jurídica, porque há registro de que a empresa fez o acompanhamento que a lei exige. O custo do monitoramento é consistentemente menor do que o custo de lidar com as consequências de não ter feito.',
     ],
     sncRole: {
       title: 'Como o SNC atua neste tema',
       points: [
-        'Monitora variações de score de crédito e situação cadastral na carteira ativa de clientes',
+        'Monitora variações de score de risco e situação cadastral na carteira ativa de clientes',
         'Gera alertas automáticos quando um cliente passa a constar em listas de sanção ou PEP',
         'Acompanha mudanças no quadro societário de empresas parceiras e clientes PJ',
         'Entrega alertas em tempo real via integração direta ou em relatórios consolidados por período',
       ],
     },
-    tags: ['Monitoramento', 'Risco', 'Carteira', 'Inadimplência', 'Alertas'],
+    tags: ['Monitoramento', 'Risco', 'Carteira', 'Perdas', 'Alertas'],
   },
 ];
 

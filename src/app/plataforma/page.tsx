@@ -6,7 +6,7 @@ import { ModulesPageClient } from './modules-page-client';
 export const metadata: Metadata = {
   title: 'Plataforma — 20 módulos',
   description:
-    'Vinte módulos organizados em cinco áreas temáticas — identidade, crédito, fraude, empresas e inteligência avançada. 253 datasets integrados.',
+    'Vinte módulos organizados em cinco áreas temáticas — identidade, risco, fraude, empresas e inteligência avançada. 253 datasets integrados.',
 };
 
 export default function PlataformaPage() {

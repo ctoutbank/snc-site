@@ -34,7 +34,7 @@ const FEATURES = [
   {
     num: 'I',
     title: 'Fontes soberanas',
-    desc: 'BCB, Receita Federal, TSE, IBAMA, SICAR e COAF — com rastreabilidade e integração por APIs.',
+    desc: 'BCB, Receita Federal, TSE, IBAMA, SICAR, COAF e bureaus privados autorizados — com rastreabilidade e integração por APIs.',
   },
   {
     num: 'II',

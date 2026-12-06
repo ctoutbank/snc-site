@@ -25,7 +25,7 @@ export function SuperscoreSection() {
           </h2>
           <p style={{ fontSize: 18, opacity: 0.8, maxWidth: 540 }}>
             Integramos informações regulatórias e dados financeiros em uma camada de inteligência para apoiar decisões responsáveis.
-            A solução definitiva para reduzir a inadimplência e acelerar decisões de crédito
+            A solução definitiva para reduzir perdas e acelerar decisões de risco
             em milissegundos com precisão cirúrgica.
           </p>
           <div className="snc-hero-cta">

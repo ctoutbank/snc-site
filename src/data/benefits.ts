@@ -38,7 +38,7 @@ export const BENEFITS: SncBenefit[] = [
     description: 'Ledger auditável de todas as consultas realizadas. Evidência concreta e segura para defesa em processos de Procon e auditorias LGPD.',
     fullDescription: 'Segurança jurídica total em processos de Procon, ações cíveis e auditorias de conformidade LGPD. Cada consulta no ecossistema SNC gera um registro imutável que serve como prova de "Boa-fé" e conformidade regulatória.',
     narrative: [
-      'Em disputas judiciais sobre negativações ou recusa de crédito, a prova técnica é o fator decisivo entre o êxito e a condenação.',
+      'Em disputas judiciais sobre decisões automatizadas, a prova técnica é o fator decisivo entre o êxito e a condenação.',
       'O SNC entrega um dossiê com hash SHA-256 de cada consulta, provando exatamente quais dados foram utilizados e em qual timestamp a decisão foi tomada.',
       'Isso blinda a associação e o lojista contra alegações de uso indevido de dados ou descumprimento dos ritos do Código de Defesa do Consumidor.'
     ],
@@ -56,17 +56,17 @@ export const BENEFITS: SncBenefit[] = [
     slug: 'painel-da-praca',
     title: 'Painel da Praça',
     icon: '◊',
-    description: 'A associação ganha visibilidade agregada da fraude e inadimplência regional em tempo real, sem expor dados individuais sensíveis.',
+    description: 'A associação ganha visibilidade agregada da fraude e do risco regional em tempo real, sem expor dados individuais sensíveis.',
     fullDescription: 'Inteligência coletiva para proteger o mercado local. O Painel da Praça permite que a diretoria da associação monitore a saúde econômica da região e identifique ondas de fraude antes que elas afetem toda a rede.',
     narrative: [
       'A informação isolada protege um lojista. A informação compartilhada protege a cidade inteira.',
       'O Painel da Praça transforma consultas individuais em dados estatísticos poderosos, respeitando o sigilo de cada transação.',
-      'Identifique se um aumento de inadimplência é um evento isolado em um bairro ou uma tendência macroeconômica que exige ação da entidade.'
+      'Identifique se um aumento de risco é um evento isolado em um bairro ou uma tendência macroeconômica que exige ação da entidade.'
     ],
     features: [
-      { title: 'Visão Macro', desc: 'Dashboard estatístico de inadimplência regional segmentado por setor e faixa etária.' },
+      { title: 'Visão Macro', desc: 'Dashboard estatístico de risco regional segmentado por setor e faixa etária.' },
       { title: 'Radar de Fraude', desc: 'Identificação de CPFs e padrões de comportamento suspeitos atuando na região em tempo real.' },
-      { title: 'Benchmarking Local', desc: 'Permite que o associado compare sua performance de crédito com a média da sua "praça".' }
+      { title: 'Benchmarking Local', desc: 'Permite que o associado compare seus indicadores de risco com a média da sua "praça".' }
     ],
     metrics: [
       { value: 'Real-Time', label: 'Atualização de Dados' },
@@ -82,7 +82,7 @@ export const BENEFITS: SncBenefit[] = [
     narrative: [
       'Mais que um fornecedor de dados, o SNC é um parceiro estratégico para federações e associações de classe.',
       'Nossa equipe de implementação cuida de todo o setup técnico e do treinamento das equipes locais, garantindo uma transição suave.',
-      'Em menos de 15 dias, sua entidade pode oferecer o motor de crédito mais moderno do país com a sua própria marca e governança.'
+      'Em menos de 15 dias, sua entidade pode oferecer o motor de análise de risco mais moderno do país com a sua própria marca e governança.'
     ],
     features: [
       { title: 'Setup Acelerado', desc: 'Implementação completa em menos de duas semanas, incluindo integração de APIs e portais.' },

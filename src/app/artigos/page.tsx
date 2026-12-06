@@ -6,7 +6,7 @@ import { SiteFooter } from '@/components/site-footer';
 
 export const metadata: Metadata = {
   title: 'Artigos SNC — Inteligência de Dados, Compliance e Risco',
-  description: 'Artigos e análises sobre compliance LGPD, prevenção de fraude, KYC digital, score de crédito e inteligência de dados para o mercado financeiro brasileiro.',
+  description: 'Artigos e análises sobre compliance LGPD, prevenção de fraude, KYC digital, score de risco e inteligência de dados para o mercado financeiro brasileiro.',
 };
 
 const CATEGORY_COLORS: Record<string, string> = {

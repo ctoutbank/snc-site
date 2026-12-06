@@ -24,7 +24,7 @@ const TIMELINE = [
   { year: '2022', event: '500 clientes ativos. Compliance SOC 2 Tipo II. Abertura do escritório em São Paulo.' },
   { year: '2023', event: 'Módulo LOVAC e Inteligência por IA. Conformidade Lei 14.790 (apostas). 1.000 clientes.' },
   { year: '2024', event: 'Lançamento dos módulos ESG e Grafo de Relacionamentos. Sede Porto Alegre inaugurada no Trend City Center.' },
-  { year: '2025', event: 'Relatório IA com LLMs auditáveis. 41 Mi de consultas/mês. R$ 2,1Bi de crédito protegido.' },
+  { year: '2025', event: 'Relatório IA com LLMs auditáveis. 41 Mi de consultas/mês. R$ 2,1Bi em operações protegidas.' },
   { year: '2026', event: 'Expansão internacional. 253 datasets. 1.240 instituições. Maior plataforma de conformidade do Brasil.' },
 ];
 
@@ -88,7 +88,7 @@ export default function SobrePage() {
             <div className="kicker">§ MISSÃO</div>
             <blockquote>
               Tornamos <span className="grn">rastreável</span> toda decisão automatizada
-              que afeta <span className="it">vidas, crédito e liberdade</span> no Brasil.
+              que afeta <span className="it">vidas, negócios e liberdade</span> no Brasil.
               Conformidade não é burocracia — é <span className="it">proteção</span>.
             </blockquote>
             <div className="snc-values-3col">

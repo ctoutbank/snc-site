@@ -875,7 +875,7 @@ function DadosCredito({ r }: { r: Record<string, unknown> }) {
 
   return (
     <>
-      <div className="src-badge">REGISTRO DE CRÉDITO E SCORE</div>
+      <div className="src-badge">REGISTRO SCR E SCORE</div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, marginBottom: 2, marginTop: 8 }}>
         <div>
           <div className="ds-hd"><span>SCR BACEN · BANCO CENTRAL DO BRASIL</span></div>
@@ -887,7 +887,7 @@ function DadosCredito({ r }: { r: Record<string, unknown> }) {
           <div className="ds-row"><div className="ds-row-inner"><div className="dk">Base de Dados</div><div className="dv">{v(scr.databaseConsultada)}</div></div></div>
         </div>
         <div>
-          <div className="ds-hd"><span>SCORE DE CRÉDITO</span></div>
+          <div className="ds-hd"><span>SCORE DE RISCO</span></div>
           <div className="ds-row">
             <div className="ds-row-inner">
               <div className="dk">Pontuação</div>

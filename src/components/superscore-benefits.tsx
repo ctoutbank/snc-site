@@ -21,7 +21,7 @@ const BENEFITS = [
     slug: 'painel-da-praca',
     title: 'Painel da Praça',
     icon: '◊',
-    description: 'A associação ganha visibilidade agregada da fraude e inadimplência regional em tempo real, sem expor dados individuais sensíveis.',
+    description: 'A associação ganha visibilidade agregada da fraude e do risco regional em tempo real, sem expor dados individuais sensíveis.',
   },
 ];
 

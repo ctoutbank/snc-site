@@ -7,7 +7,7 @@ import { MODULES, areaLabel } from '@/data/snc-data';
 const TABS = [
   { area: 'all', label: 'Todos' },
   { area: 'id', label: 'Identidade & Cadastro' },
-  { area: 'credito', label: 'Crédito & Risco' },
+  { area: 'credito', label: 'Risco & Compliance' },
   { area: 'fraude', label: 'Segurança & Fraude' },
   { area: 'pj', label: 'Empresas & PJ' },
   { area: 'int', label: 'Inteligência Avançada' },

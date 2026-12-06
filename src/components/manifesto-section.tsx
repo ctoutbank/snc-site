@@ -4,7 +4,7 @@ export function ManifestoSection() {
       <div className="snc-manifesto-in">
         <div className="kicker">§ 03 · Declaração institucional</div>
         <blockquote>
-          Onde há <span className="grn">decisão de crédito</span>, há responsabilidade regulatória.
+          Onde há <span className="grn">decisão automatizada</span>, há responsabilidade regulatória.
           <span className="it"> Onde há responsabilidade,</span> precisa haver prova.
           O SNC existe para que toda decisão automatizada
           <span className="it"> tenha nome, fonte e rastreabilidade.</span>

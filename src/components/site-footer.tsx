@@ -46,7 +46,7 @@ export function SiteFooter() {
           </div>
           <div className="snc-foot-col">
             <h5>Jornadas</h5>
-            <Link href="/jornadas/credito-responsavel">Crédito Responsável</Link>
+            <Link href="/jornadas/credito-responsavel">Onboarding com Risco Controlado</Link>
             <Link href="/jornadas/kyc-digital">KYC Digital</Link>
             <Link href="/jornadas/due-diligence">Due Diligence</Link>
             <Link href="/jornadas/prevencao-de-fraude">Prevenção à Fraude</Link>

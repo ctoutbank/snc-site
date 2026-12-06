@@ -111,7 +111,7 @@ export default function LgpdPage() {
               Acreditamos que{' '}
               <span className="grn">dados pessoais</span> são extensões da{' '}
               <span className="it">dignidade humana</span> — não ativos comerciais.
-              Nossa missão é viabilizar decisões de crédito, compliance e risco{' '}
+              Nossa missão é viabilizar decisões de risco e compliance{' '}
               <span className="it">sem comprometer esse princípio</span>.
             </blockquote>
             <div className="snc-values-3col">

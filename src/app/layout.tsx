@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   keywords: [
     'conformidade', 'compliance', 'KYC', 'antifraude', 'due diligence',
     'dados financeiros', 'SCR', 'BACEN',
-    'LGPD', 'PEP', 'score de crédito', 'datasets', 'API',
+    'LGPD', 'PEP', 'score de risco', 'datasets', 'API',
   ],
   icons: {
     icon: [

@@ -6,7 +6,7 @@ import { DatasetCard } from "@/components/dataset-card";
 export const metadata: Metadata = {
   title: "Datasets de Consulta — SNC",
   description:
-    "Plataforma de consulta de dados públicos e regulatórios: SCR Bacen, Score de Crédito, FIPE, Chassi, CPF, CNPJ e muito mais.",
+    "Plataforma de consulta de dados públicos e regulatórios: SCR Bacen, Score de Risco, FIPE, Chassi, CPF, CNPJ e muito mais.",
 };
 
 // ─── Catálogo de datasets ─────────────────────────────────────────────────────
@@ -14,9 +14,9 @@ const DATASETS = [
   {
     id: "01",
     titulo: "SCR Bacen + Score",
-    subtitulo: "Crédito · CPF",
+    subtitulo: "Risco · CPF",
     descricao:
-      "Exposição de crédito no Sistema de Informações de Crédito do Banco Central e Score de inadimplência (0–1000).",
+      "Exposição financeira no Sistema de Informações de Crédito do Banco Central e Score de risco (0–1000).",
     campos: ["Crédito a Vencer", "Crédito Vencido", "Prejuízo", "Qtd. Instituições", "Score"],
     status: "ativo" as const,
     href: "/busca/credito",
@@ -28,8 +28,8 @@ const DATASETS = [
   },
   {
     id: "02",
-    titulo: "Protestos · Negativações",
-    subtitulo: "Crédito · CPF / CNPJ",
+    titulo: "Protestos · Registros Financeiros",
+    subtitulo: "Risco · CPF / CNPJ",
     descricao: "Consulta de protestos em cartório e registros financeiros disponíveis.",
     campos: ["Protestos", "Valor", "Cartório", "Data", "Situação"],
     status: "breve" as const,
