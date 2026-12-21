@@ -22,7 +22,7 @@ const BASES_LEGAIS = [
   {
     art: 'Art. 7º, V',
     titulo: 'Execução de Contrato',
-    desc: 'Consultas realizadas no contexto de análise de crédito, KYC ou due diligence quando o titular é parte ou pré-contratante.',
+    desc: 'Consultas realizadas no contexto de análise de risco, KYC ou due diligence quando o titular é parte ou pré-contratante.',
   },
   {
     art: 'Art. 7º, IX',

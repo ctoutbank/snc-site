@@ -279,14 +279,14 @@ export const MODULES: SncModule[] = [
     ],
   },
   {
-    slug: 'score-de-credito',
+    slug: 'score-de-risco',
     area: 'credito',
     name: 'Score de Risco',
     datasets: 37,
     description: 'Análise financeira multifonte. Bases oficiais e bureaus autorizados.',
     chips: ['Dados integrados'],
     fullDescription: 'Integra informações regulatórias e dados financeiros autorizados em uma resposta normalizada, com histórico de pagamentos, endividamento e indicadores de risco.',
-    useCases: ['Aprovação de clientes', 'Limites e políticas de risco', 'Scoring para fintechs', 'Financiamento imobiliário'],
+    useCases: ['Aprovação de clientes', 'Limites e políticas de risco', 'Scoring para fintechs', 'Operações imobiliárias'],
     useCasesRich: [
       {
         title: 'Aprovação de clientes',
@@ -301,14 +301,14 @@ export const MODULES: SncModule[] = [
         desc: 'Fintechs sem acesso ao SCR do Banco Central tomam decisões com informação incompleta. O módulo inclui o SCR BCB — antes restrito a IF reguladas — habilitando modelos de scoring com a mesma profundidade de dados que os grandes bancos utilizam.',
       },
       {
-        title: 'Financiamento imobiliário',
-        desc: 'Financiamentos de longo prazo exigem análise de capacidade de pagamento sustentada. O módulo entrega histórico de 60 meses de pagamentos por modalidade, posições imobiliárias já registradas e renda estimada por vínculos CLT e INSS.',
+        title: 'Operações imobiliárias',
+        desc: 'Operações imobiliárias de longo prazo exigem análise de capacidade de pagamento sustentada. O módulo entrega histórico de 60 meses de pagamentos por modalidade, posições imobiliárias já registradas e renda estimada por vínculos CLT e INSS.',
       },
     ],
     sla: '99,98%',
     priceFrom: 'R$ 1,60/consulta',
     datasetItems: [
-      { id: 'SCR01', source: 'SCR / Banco Central do Brasil', name: 'Carteira de Crédito BCB', returns: 'Total de dívidas ativas, coobrigações, operações em atraso e histórico de renegociações em todas as instituições financeiras reguladas pelo BCB.' },
+      { id: 'SCR01', source: 'SCR / Banco Central do Brasil', name: 'Exposição Financeira SCR', returns: 'Total de obrigações ativas, coobrigações, operações em atraso e histórico de renegociações em todas as instituições financeiras reguladas pelo BCB.' },
       { id: 'SCR02', source: 'SCR / BCB', name: 'Histórico de Operações Vencidas BCB', returns: 'Série histórica de 60 meses de operações em dia e vencidas por modalidade: pessoal, consignado, imobiliário, empresarial e rotativo.' },
       { id: 'SCR03', source: 'Fontes financeiras autorizadas', name: 'Indicadores de risco e restrições', returns: 'Indicadores financeiros e registros de restrições disponíveis para a finalidade autorizada.' },
       { id: 'SCR04', source: 'Fontes financeiras autorizadas', name: 'Indicadores financeiros e registros', returns: 'Indicadores financeiros e registros disponíveis para a finalidade autorizada.' },
@@ -352,11 +352,11 @@ export const MODULES: SncModule[] = [
     sla: '99,95%',
     priceFrom: 'R$ 2,80/consulta',
     datasetItems: [
-      { id: 'RFI01', source: 'SCR / Banco Central', name: 'Carteira de Crédito Consolidada', returns: 'Volume total de dívidas ativas por modalidade: pessoal, consignado, imobiliário, rural, empresarial e financiamento de veículos no sistema financeiro regulado.' },
+      { id: 'RFI01', source: 'SCR / Banco Central', name: 'Exposição Financeira Consolidada', returns: 'Volume total de obrigações ativas por modalidade no sistema financeiro regulado.' },
       { id: 'RFI02', source: 'SCR / BCB', name: 'Coobrigações e Garantias', returns: 'Exposição como garantidor ou coobrigado em operações de terceiros. Passivo contingente que impacta a capacidade real de pagamento sem aparecer nas dívidas diretas.' },
       { id: 'RFI03', source: 'SCR / BCB', name: 'Operações em Atraso e Vencidas', returns: 'Dívidas com atraso superior a 15, 30, 60 e 90 dias por modalidade. Segmentação por tipo de instituição credora e valor em aberto.' },
       { id: 'RFI04', source: 'SCR / BCB', name: 'Histórico de Renegociações', returns: 'Operações renegociadas nos últimos 24 meses: data, valor original, desconto concedido, condições e pagamentos pós-renegociação.' },
-      { id: 'RFI05', source: 'SCR / BCB', name: 'Limite de Crédito Disponível', returns: 'Saldo utilizável em linhas rotativas (cartão, cheque especial) e limites pré-aprovados em aberto. Indica comprometimento ou folga de limite.' },
+      { id: 'RFI05', source: 'SCR / BCB', name: 'Limites Disponíveis', returns: 'Saldo utilizável em linhas rotativas (cartão, cheque especial) e limites pré-aprovados em aberto. Indica comprometimento ou folga de limite.' },
       { id: 'RFI06', source: 'Receita Federal / IRPF', name: 'Renda Declarada IRPF', returns: 'Renda bruta declarada no Imposto de Renda (último exercício), dedução de dependentes e bens e direitos declarados na declaração.' },
       { id: 'RFI07', source: 'RAIS / eSocial', name: 'Renda CLT e Encargos', returns: 'Salário contratual, FGTS recolhido e contribuição previdenciária conforme dados do empregador no eSocial. Proxy de capacidade de pagamento mensal.' },
       { id: 'RFI08', source: 'INSS / CadPrev', name: 'Benefício Previdenciário e Margem', returns: 'Valor do benefício, margem consignável legal (35%) e margem já comprometida com contratos de consignado ativos junto ao banco pagador.' },
@@ -936,13 +936,13 @@ export const MODULES: SncModule[] = [
 // ===== JOURNEYS =====
 export const JOURNEYS: SncJourney[] = [
   {
-    slug: 'credito-responsavel',
+    slug: 'onboarding-risco-controlado',
     title: 'Onboarding',
     titleItalic: ' com risco controlado.',
     problem: 'Como aprovar clientes com segurança e risco controlado?',
     description: 'Score multifonte, cadastro validado e análise de risco financeiro por operação. Aprovação com menor risco e mesmo SLA.',
     modules: ['Score de Risco', 'Dados Cadastrais', 'Risco Financeiro'],
-    image: '/jornadas/credito-responsavel.jpg',
+    image: '/jornadas/onboarding-risco-controlado.jpg',
     metrics: [
       { value: '-28%', label: 'Perda média' },
       { value: '+40%', label: 'Aprovação segura' },
@@ -964,13 +964,13 @@ export const JOURNEYS: SncJourney[] = [
       'Financeiras e cooperativas que operam com alta concentração em segmentos de maior risco',
       'Emissores de cartão que precisam precificar limite com base em risco real',
       'Plataformas de BNPL com decisão em tempo real e alta exposição a fraude de identidade',
-      'Consignado e empréstimo pessoal com necessidade de validação de vínculo empregatício',
+      'Operações que exigem validação de vínculo empregatício e de renda',
     ],
     legalBasis: [
-      'Lei 12.414/2011: Cadastro Positivo de Crédito',
+      'Lei 12.414/2011: Cadastro Positivo',
       'Resolução BCB 4.557: Gestão de Riscos',
-      'Resolução BCB 4.676: Crédito ao Consumidor',
-      'SCR: Sistema de Informações de Crédito BCB',
+      'LGPD: Lei 13.709/2018',
+      'SCR: Banco Central do Brasil',
     ],
     delivery: {
       title: 'Score Consolidado multifonte',
@@ -1259,18 +1259,18 @@ export const SECTORS: SncSector[] = [
     paraQueServe: [
       'Fintechs que precisam escalar aprovações sem deteriorar a carteira',
       'Bancos digitais e corretoras em processo de licenciamento junto ao Banco Central',
-      'Cooperativas de crédito com necessidade de conformidade COAF e PLD/FT',
-      'Financeiras e emissores de cartão que operam empréstimo pessoal e consignado',
-      'Plataformas de open finance que processam portabilidade de crédito e dados',
+      'Cooperativas com necessidade de conformidade COAF e PLD/FT',
+      'Financeiras e emissores de cartão com onboarding regulado',
+      'Plataformas de open finance que processam portabilidade de dados',
     ],
     sectorJourneys: [
-      'credito-responsavel',
+      'onboarding-risco-controlado',
       'kyc-digital',
       'compliance-regulatorio',
     ],
     legalBasis: [
       'Resolução BCB 4.893: Política de Compliance e KYC',
-      'Lei 12.414/2011: Cadastro Positivo de Crédito',
+      'Lei 12.414/2011: Cadastro Positivo',
       'Circular BCB 3.978: PLD/FT e COAF',
       'LGPD: Tratamento de dados financeiros e biométricos',
     ],
@@ -1403,7 +1403,7 @@ export const SECTORS: SncSector[] = [
       'Garantidoras de aluguel que subscrevem risco de não pagamento',
     ],
     sectorJourneys: [
-      'credito-responsavel',
+      'onboarding-risco-controlado',
       'due-diligence',
     ],
     legalBasis: [
@@ -1548,7 +1548,6 @@ export const SECTORS: SncSector[] = [
       'Lei 12.651/2012: Código Florestal — CAR e APPs',
       'SICAR: Sistema de Cadastro Ambiental Rural',
       'IBAMA: Monitoramento e embargos ambientais',
-      'Lei 4.829/1965: Crédito rural — Conformidade BACEN',
     ],
   },
   {
@@ -1612,7 +1611,7 @@ export const SECTORS: SncSector[] = [
     sectorJourneys: [
       'analise-empresarial',
       'due-diligence',
-      'credito-responsavel',
+      'onboarding-risco-controlado',
     ],
     legalBasis: [
       'Lei 6.404/1976: Sociedades Anônimas — Responsabilidade solidária',
@@ -1682,7 +1681,7 @@ export const SECTORS: SncSector[] = [
     sectorJourneys: [
       'compliance-regulatorio',
       'analise-empresarial',
-      'credito-responsavel',
+      'onboarding-risco-controlado',
     ],
     legalBasis: [
       'ANEEL Resolução Normativa 1.000/2021: Fornecimento de energia',
@@ -1730,11 +1729,11 @@ export const SECTORS: SncSector[] = [
 
 // ===== DATASETS =====
 export const DATASETS: SncDataset[] = [
-  { id: 'SCR', name: 'Sistema de Informações de Crédito', category: 'SCORE', bureau: 'BCB', price: '—' },
-  { id: 'SRSA01', name: 'Indicador de risco financeiro', category: 'SCORE', bureau: 'SNC', price: 'R$ 1,80' },
-  { id: 'BOAV01', name: 'Indicador de risco financeiro', category: 'SCORE', bureau: 'SNC', price: 'R$ 1,60' },
-  { id: 'SPC01', name: 'Indicadores financeiros', category: 'SCORE', bureau: 'SNC', price: 'R$ 2,10' },
-  { id: 'QUOD01', name: 'Dados comportamentais de crédito', category: 'SCORE', bureau: 'SNC', price: 'R$ 2,40' },
+  { id: 'SCR', name: 'SCR — Banco Central do Brasil', category: 'SCORE', bureau: 'BCB', price: '—' },
+  { id: 'FIN01', name: 'Indicador de risco financeiro', category: 'SCORE', bureau: 'SNC', price: 'R$ 1,80' },
+  { id: 'FIN02', name: 'Indicador de risco financeiro', category: 'SCORE', bureau: 'SNC', price: 'R$ 1,60' },
+  { id: 'FIN03', name: 'Indicadores financeiros', category: 'SCORE', bureau: 'SNC', price: 'R$ 2,10' },
+  { id: 'FIN04', name: 'Dados comportamentais financeiros', category: 'SCORE', bureau: 'SNC', price: 'R$ 2,40' },
   { id: 'KYC01', name: 'Validação Biométrica Facial', category: 'KYC', bureau: 'UNICO', price: 'R$ 0,90' },
   { id: 'KYC02', name: 'Prova de Vida com OCR', category: 'KYC', bureau: 'IDWALL', price: 'R$ 1,20' },
   { id: 'PEP01', name: 'Lista PEP Consolidada', category: 'COMPLIANCE', bureau: 'TSE+BCB', price: 'R$ 0,40' },

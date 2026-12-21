@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MODULES, areaLabel } from '@/data/snc-data';
@@ -34,6 +34,7 @@ const AREA_COLORS: Record<string, string> = {
 export default async function ModuloPage({ params }: Props) {
   const { modulo } = await params;
   const m = MODULES.find((m) => m.slug === modulo);
+  if (!m && modulo === 'score-de-credito') permanentRedirect('/plataforma/score-de-risco');
   if (!m) notFound();
 
   const areaColor = AREA_COLORS[m.area] ?? '#2BA84A';

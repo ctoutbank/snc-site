@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { BLOG_POSTS, getBlogPost } from '@/data/blog-data';
 import { SiteNav } from '@/components/site-nav';
 import { SiteFooter } from '@/components/site-footer';
@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const CATEGORY_COLORS: Record<string, string> = {
   Compliance: 'var(--snc-brass)',
   KYC: '#2ba84a',
-  Crédito: '#4a9fd4',
   'Due Diligence': '#8b6fc7',
   'Prevenção de Fraude': '#e05a5a',
   Dados: '#4ab8a0',
@@ -41,6 +40,7 @@ function formatDate(dateStr: string) {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getBlogPost(slug);
+  if (!post && slug === 'score-de-credito-como-interpretar') permanentRedirect('/artigos/score-de-risco-como-interpretar');
   if (!post) notFound();
 
   const related = BLOG_POSTS.filter(

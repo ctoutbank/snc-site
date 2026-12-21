@@ -26,13 +26,13 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Equipe SNC',
     authorRole: 'Time de Conformidade',
     readTime: '7 min',
-    excerpt: 'A LGPD não proíbe o uso de dados para decisões de crédito. Ela exige que as empresas expliquem por que estão usando aqueles dados. Entenda como isso funciona na prática.',
+    excerpt: 'A LGPD não proíbe o uso de dados para decisões de risco. Ela exige que as empresas expliquem por que estão usando aqueles dados. Entenda como isso funciona na prática.',
     content: [
-      'Desde que a Lei Geral de Proteção de Dados entrou em vigor, muitas empresas ficaram com dúvida: ainda posso consultar o histórico de um cliente para decidir se libero crédito? A resposta é sim. A lei não proíbe esse tipo de consulta. O que ela exige é que a empresa saiba explicar por que está fazendo isso e que tenha esse registro organizado.',
-      'A própria lei prevê que consultar dados de crédito é uma prática legítima. Isso está no artigo 7º, que lista as situações em que uma empresa pode usar dados de terceiros sem precisar pedir autorização direta. Consultar o histórico de pagamentos de alguém para decidir se oferece um empréstimo é um exemplo clássico dessa situação.',
+      'Desde que a Lei Geral de Proteção de Dados entrou em vigor, muitas empresas ficaram com dúvida: ainda posso consultar o histórico de um cliente para apoiar uma decisão de risco? A resposta é sim. A lei não proíbe esse tipo de consulta. O que ela exige é que a empresa saiba explicar por que está fazendo isso e que tenha esse registro organizado.',
+      'A própria lei prevê hipóteses legítimas para o tratamento desses dados. Isso está no artigo 7º, que lista as situações em que uma empresa pode usar dados de terceiros sem precisar pedir autorização direta, como o cumprimento de obrigação legal ou regulatória e a prevenção à fraude.',
       'O que muda na prática é a necessidade de manter um registro claro de cada consulta feita: quando aconteceu, qual foi o motivo e de qual fonte o dado veio. Isso protege tanto a empresa quanto o cliente. Se o cliente quiser saber por que foi recusado, a empresa precisa ter esse histórico disponível.',
-      'A autoridade responsável por fiscalizar o cumprimento da lei já deixou claro que score de crédito e verificação de identidade são usos legítimos dos dados, desde que a empresa seja transparente sobre o processo. O risco está em quem usa dados sem registro, não em quem consulta com responsabilidade.',
-      'Para empresas que já usam sistemas de análise automática de crédito, a adaptação costuma ser simples. Na maioria dos casos, basta garantir que cada consulta gera um registro com data, motivo e resultado. O SNC já faz isso automaticamente em cada chamada, sem que a equipe técnica precise configurar nada adicional.',
+      'A autoridade responsável por fiscalizar o cumprimento da lei já deixou claro que análise de risco e verificação de identidade são usos legítimos dos dados, desde que a empresa seja transparente sobre o processo. O risco está em quem usa dados sem registro, não em quem consulta com responsabilidade.',
+      'Para empresas que já usam sistemas de análise automática de risco, a adaptação costuma ser simples. Na maioria dos casos, basta garantir que cada consulta gera um registro com data, motivo e resultado. O SNC já faz isso automaticamente em cada chamada, sem que a equipe técnica precise configurar nada adicional.',
     ],
     sncRole: {
       title: 'Como o SNC atua neste tema',
@@ -43,7 +43,7 @@ export const BLOG_POSTS: BlogPost[] = [
         'Garante que cada consulta tenha base legal identificada conforme as hipóteses da LGPD',
       ],
     },
-    tags: ['LGPD', 'Compliance', 'Bureau de Dados', 'Crédito'],
+    tags: ['LGPD', 'Compliance', 'Bureau de Dados', 'Risco'],
   },
   {
     slug: 'kyc-digital-alem-do-documento',
@@ -56,7 +56,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '6 min',
     excerpt: 'Confirmar que um documento é válido não é mais suficiente para saber se a pessoa do outro lado é quem diz ser. A fraude de identidade ficou mais sofisticada e a verificação precisa acompanhar.',
     content: [
-      'Quando alguém abre uma conta ou pede um empréstimo pela internet, a empresa precisa ter certeza de que está falando com a pessoa certa. Antigamente, bastava checar se o documento era válido. Hoje isso não é mais suficiente. Fraudadores aprenderam a usar documentos reais de outras pessoas para se passar por elas.',
+      'Quando alguém abre uma conta ou contrata um serviço pela internet, a empresa precisa ter certeza de que está falando com a pessoa certa. Antigamente, bastava checar se o documento era válido. Hoje isso não é mais suficiente. Fraudadores aprenderam a usar documentos reais de outras pessoas para se passar por elas.',
       'A verificação de identidade moderna funciona em várias etapas ao mesmo tempo. Além de checar o documento, o sistema compara a foto com o rosto da pessoa em tempo real, busca o CPF em bases governamentais como a Receita Federal e verifica se o celular ou computador usado já foi associado a tentativas de fraude anteriores.',
       'Cada uma dessas etapas, sozinha, pode ser enganada. Mas quando todas acontecem juntas e precisam ser consistentes entre si, fica muito difícil para um fraudador passar por todas ao mesmo tempo. E o processo inteiro acontece em menos de um segundo, sem que o usuário perceba.',
       'Empresas do setor financeiro têm obrigação legal de registrar como verificaram a identidade de cada cliente. Esse registro precisa incluir quais informações foram consultadas, quando e qual foi o resultado. Sem isso, a empresa fica exposta tanto a fraudes quanto a questionamentos regulatórios.',
@@ -74,7 +74,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['KYC', 'Identidade Digital', 'Fraud Prevention', 'BACEN'],
   },
   {
-    slug: 'score-de-credito-como-interpretar',
+    slug: 'score-de-risco-como-interpretar',
     title: 'Score de Risco',
     subtitle: 'Dados financeiros para decisões mais consistentes',
     date: '2026-04-03',
@@ -197,7 +197,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'Muitas empresas têm uma base de clientes com poucas informações além do nome e CPF. Acrescentar dados externos a essa base pode abrir oportunidades que estavam invisíveis.',
     content: [
       'A maioria das empresas conhece seus clientes de forma superficial. Tem o nome, o CPF, talvez um e-mail e o histórico de compras. Com essas informações, fica difícil saber se um cliente tem perfil para receber uma oferta financeira, se seria bom candidato para um produto diferente ou se está em situação financeira delicada. Enriquecimento de base é o processo de acrescentar informações externas a esses registros para ver o cliente com mais clareza.',
-      'Um exemplo prático: uma financeira tem dois milhões de clientes ativos. Ao acrescentar estimativa de renda e pontuação de risco ao cadastro de cada um, ela descobre que existem 180 mil clientes com ótimo perfil financeiro que nunca foram abordados para um empréstimo. Com essa informação, a campanha vai para as pessoas certas e a taxa de aprovação fica muito maior do que em uma ação genérica.',
+      'Um exemplo prático: uma financeira tem dois milhões de clientes ativos. Ao acrescentar estimativa de renda e pontuação de risco ao cadastro de cada um, ela descobre que existem 180 mil clientes com ótimo perfil financeiro que nunca foram abordados com uma oferta adequada ao seu perfil. Com essa informação, a campanha vai para as pessoas certas e a taxa de aprovação fica muito maior do que em uma ação genérica.',
       'Outro uso muito comum é a reativação de clientes que pararam de comprar. Uma varejista com 500 mil clientes inativos usa o enriquecimento para descobrir quais ainda têm telefone e e-mail válidos, quais mudaram de cidade e quais passaram por mudanças financeiras recentes. Com isso, a comunicação vai para quem realmente tem chance de voltar a comprar, em vez de gastar dinheiro com toda a base.',
       'No mundo B2B, o enriquecimento serve para qualificar leads. Uma empresa que recebe formulários com apenas nome e CNPJ pode usar o enriquecimento para descobrir o tamanho da empresa, o setor de atuação, o número de funcionários e o faturamento estimado. Isso permite que o time comercial priorize os contatos com mais potencial em vez de tratar todos da mesma forma.',
       'O uso menos óbvio, mas muito relevante, é a verificação retroativa de compliance. Uma empresa que começou a verificar PEPs e sanções recentemente precisa checar também os clientes mais antigos que nunca passaram por esse processo. Com o enriquecimento em lote, é possível processar toda a carteira e identificar riscos que estavam invisíveis desde o cadastro.',

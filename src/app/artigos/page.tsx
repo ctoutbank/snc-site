@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 const CATEGORY_COLORS: Record<string, string> = {
   Compliance: 'var(--snc-brass)',
   KYC: '#2ba84a',
-  Crédito: '#4a9fd4',
   'Due Diligence': '#8b6fc7',
   'Prevenção de Fraude': '#e05a5a',
   Dados: '#4ab8a0',

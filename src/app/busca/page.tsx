@@ -16,10 +16,10 @@ const DATASETS = [
     titulo: "SCR Bacen + Score",
     subtitulo: "Risco · CPF",
     descricao:
-      "Exposição financeira no Sistema de Informações de Crédito do Banco Central e Score de risco (0–1000).",
-    campos: ["Crédito a Vencer", "Crédito Vencido", "Prejuízo", "Qtd. Instituições", "Score"],
+      "Exposição financeira no SCR do Banco Central e Score de risco (0–1000).",
+    campos: ["Valores a Vencer", "Valores Vencidos", "Prejuízo", "Qtd. Instituições", "Score"],
     status: "ativo" as const,
-    href: "/busca/credito",
+    href: "/busca/exposicao-financeira",
     cor: "var(--ds-01)",
     corBg: "var(--ds-01-bg)",
     corBorder: "var(--ds-01-border)",

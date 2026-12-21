@@ -14,7 +14,7 @@ const STEPS = [
     title: 'Esse cliente vai pagar?',
     desc: 'Análise de informações financeiras e histórico integrado com dados regulatórios autorizados.',
     icon: '±',
-    url: '/plataforma/score-de-credito',
+    url: '/plataforma/score-de-risco',
   },
   {
     num: '03',

@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JOURNEYS, MODULES } from '@/data/snc-data';
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function JornadaPage({ params }: Props) {
   const { jornada } = await params;
   const j = JOURNEYS.find((j) => j.slug === jornada);
+  if (!j && jornada === 'credito-responsavel') permanentRedirect('/jornadas/onboarding-risco-controlado');
   if (!j) notFound();
 
   return (

@@ -320,13 +320,13 @@ export function BuscaPanel() {
                 SCR · Bacen
               </div>
               <h3 style={{ fontFamily: "'Libre Caslon Text', serif", fontSize: 28, fontWeight: 400, color: "#fff", marginBottom: 28, lineHeight: 1.1 }}>
-                Sistema de<br /><em style={{ color: "#8a94a3" }}>Crédito</em>
+                Exposição<br /><em style={{ color: "#8a94a3" }}>Financeira</em>
               </h3>
 
-              <DataRow label="Crédito a Vencer" value={formatarValorBR(resultado.scr.totalAVencer)} />
-              <DataRow label="Crédito Vencido" value={formatarValorBR(resultado.scr.totalVencido)} destaque={vencido > 0} />
+              <DataRow label="Valores a Vencer" value={formatarValorBR(resultado.scr.totalAVencer)} />
+              <DataRow label="Valores Vencidos" value={formatarValorBR(resultado.scr.totalVencido)} destaque={vencido > 0} />
               <DataRow label="Prejuízo" value={formatarValorBR(resultado.scr.totalPrejuizo)} destaque={prejuizo > 0} />
-              <DataRow label="Limite de Crédito" value={formatarValorBR(resultado.scr.limiteCredito)} />
+              <DataRow label="Limites Disponíveis" value={formatarValorBR(resultado.scr.limiteCredito)} />
               <DataRow label="Coobrigação Assumida" value={formatarValorBR(resultado.scr.coobrigacaoAssumida)} />
               <DataRow label="Qtd. Instituições" value={resultado.scr.quantidadeInstituicoes ?? "—"} />
               <DataRow label="Qtd. Operações" value={resultado.scr.quantidadeOperacoes ?? "—"} />
