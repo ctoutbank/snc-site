@@ -494,7 +494,7 @@ function SumarioCard({ payload }: { payload: RelatorioPayload }) {
       <div className="sname">{payload.documento}</div>
       <div className="sdoc" style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, marginTop: 4 }}>{payload.documentoLabel} · SNC</div>
       <div className="pfs">
-        <div><div className="l">Crédito a Vencer</div><div className="v">{v(scr.totalAVencer)}</div></div>
+        <div><div className="l">Valores a Vencer</div><div className="v">{v(scr.totalAVencer)}</div></div>
         <div><div className="l">Score</div><div className="v">{score.pontuacao != null ? `${score.pontuacao} / 1000` : '—'}</div></div>
         <div><div className="l">Base consultada</div><div className="v">{v(scr.databaseConsultada)}</div></div>
         <div><div className="l">Faixa de Risco</div><div className="v">{v(score.faixa)}</div></div>
@@ -879,10 +879,10 @@ function DadosCredito({ r }: { r: Record<string, unknown> }) {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, marginBottom: 2, marginTop: 8 }}>
         <div>
           <div className="ds-hd"><span>SCR BACEN · BANCO CENTRAL DO BRASIL</span></div>
-          <div className="ds-row"><div className="ds-row-inner"><div className="dk">Crédito a Vencer</div><div className="dv">{v(scr.totalAVencer)}</div></div></div>
-          <div className="ds-row"><div className="ds-row-inner"><div className="dk">Crédito Vencido</div><div className="dv">{v(scr.totalVencido)}</div></div>{vencido > 0 && <span className="chip chip-red">VENCIDO</span>}</div>
+          <div className="ds-row"><div className="ds-row-inner"><div className="dk">Valores a Vencer</div><div className="dv">{v(scr.totalAVencer)}</div></div></div>
+          <div className="ds-row"><div className="ds-row-inner"><div className="dk">Valores Vencidos</div><div className="dv">{v(scr.totalVencido)}</div></div>{vencido > 0 && <span className="chip chip-red">VENCIDO</span>}</div>
           <div className="ds-row"><div className="ds-row-inner"><div className="dk">Prejuízo</div><div className="dv">{v(scr.totalPrejuizo)}</div></div>{prejuizo > 0 && <span className="chip chip-red">PREJUÍZO</span>}</div>
-          <div className="ds-row"><div className="ds-row-inner"><div className="dk">Limite de Crédito</div><div className="dv">{v(scr.limiteCredito)}</div></div></div>
+          <div className="ds-row"><div className="ds-row-inner"><div className="dk">Limites Disponíveis</div><div className="dv">{v(scr.limiteCredito)}</div></div></div>
           <div className="ds-row"><div className="ds-row-inner"><div className="dk">Qtd. Instituições / Operações</div><div className="dv">{v(scr.quantidadeInstituicoes)} / {v(scr.quantidadeOperacoes)}</div></div></div>
           <div className="ds-row"><div className="ds-row-inner"><div className="dk">Base de Dados</div><div className="dv">{v(scr.databaseConsultada)}</div></div></div>
         </div>
@@ -5447,7 +5447,7 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
     'crlve':        '/autoscore/crlve',
     'csv-completa':       '/autoscore/csv-completa',
     'analitico-veicular': '/autoscore/analitico-veicular',
-    'credito':            '/busca/credito',
+    'credito':            '/busca/exposicao-financeira',
     'agregados-basica':   '/autoscore/agregados-basica',
     'agregados-propria':  '/autoscore/agregados-propria',
     'agregados-chassi':   '/autoscore/agregados-chassi',
@@ -5491,7 +5491,7 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
       </div>
 
       <div className="r-page">
-        <div className="r-wm">SNC · {payload?.dataset?.toUpperCase() ?? 'RELATÓRIO'}</div>
+        <div className="r-wm">SNC · {payload?.dataset === 'credito' ? 'EXPOSICAO-FINANCEIRA' : payload?.dataset?.toUpperCase() ?? 'RELATÓRIO'}</div>
 
         {/* HEADER — idêntico ao /exemplo, com suporte a alertas */}
         <header className="r-head" style={constarRoubo ? { background: '#3b0808', borderBottomColor: '#ff2c36' } : {}}>

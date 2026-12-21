@@ -1606,7 +1606,7 @@ export const SECTORS: SncSector[] = [
       'Gestores de compras que processam alto volume de novos fornecedores mensalmente',
       'Empresas exportadoras que precisam demonstrar compliance de fornecedores a clientes internacionais',
       'Fundos de private equity que realizam due diligence de empresas do portfólio',
-      'Distribuidoras e representantes comerciais que creditam revendedores B2B',
+      'Distribuidoras e representantes comerciais que homologam revendedores B2B',
     ],
     sectorJourneys: [
       'analise-empresarial',

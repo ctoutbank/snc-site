@@ -50,7 +50,7 @@ Hoje existem **dois fornecedores de dados** alimentando as consultas SNC:
 | Fornecedor | O que fornece | Cliente (no `outbank-one`) | Como o custo entra no preço |
 |---|---|---|---|
 | **BigDataCorp (BDC)** | ~70 datasets (cadastral, bureaus, jurídico, ESG, geo…) + bundle `superscore` | `outbank-one/src/server/integrations/bigdatacorp/client.ts` | **Custo por dataset** em `bdc-cost-map.ts` → vira `bdcBaseCost` |
-| **ApiBrasil** | `apibrasil_scr_score` — **SCR Bacen + Score** (histórico de crédito no SFN), PF e PJ | `outbank-one/src/server/integrations/apibrasil/client.ts` | Ver [§10](#10-apibrasil-estado-atual-no-pricing-e-o-que-falta) — hoje **não tem custo próprio no catálogo**; cai no fallback |
+| **ApiBrasil** | `apibrasil_scr_score` — **SCR Bacen + Score** (exposição financeira no SFN), PF e PJ | `outbank-one/src/server/integrations/apibrasil/client.ts` | Ver [§10](#10-apibrasil-estado-atual-no-pricing-e-o-que-falta) — hoje **não tem custo próprio no catálogo**; cai no fallback |
 
 > ⚠️ Não confundir com a abstração `provider-*`
 > (`outbank-one/src/server/integrations/provider-registry.ts`, etc.): aquela é de

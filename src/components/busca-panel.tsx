@@ -332,36 +332,6 @@ export function BuscaPanel() {
               <DataRow label="Qtd. Operações" value={resultado.scr.quantidadeOperacoes ?? "—"} />
               <DataRow label="Início Relacionamento" value={resultado.scr.dataInicioRelacionamento ?? "—"} />
               <DataRow label="Base de Dados" value={resultado.scr.databaseConsultada ?? "—"} />
-
-              {/* Operações por modalidade */}
-              {resultado.scr.operacoes && resultado.scr.operacoes.length > 0 && (
-                <div style={{ marginTop: 24 }}>
-                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: COR_ACCENT, letterSpacing: "0.18em", textTransform: "uppercase" as const, marginBottom: 12 }}>
-                    Operações por Modalidade
-                  </div>
-                  {resultado.scr.operacoes.slice(0, 8).map((op, i) => (
-                    <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr auto", padding: "9px 0", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: "#7a8a9a", lineHeight: 1.4 }}>{op.subModalidade || op.modalidade}</span>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#cfd6df" }}>{formatarValorBR(op.total)}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Crédito a vencer por prazo */}
-              {resultado.scr.creditoAVencer && resultado.scr.creditoAVencer.length > 0 && (
-                <div style={{ marginTop: 20 }}>
-                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: COR_ACCENT, letterSpacing: "0.18em", textTransform: "uppercase" as const, marginBottom: 12 }}>
-                    A Vencer por Prazo
-                  </div>
-                  {resultado.scr.creditoAVencer.slice(0, 6).map((c, i) => (
-                    <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr auto", padding: "9px 0", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: "#7a8a9a" }}>{c.descricao}</span>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#cfd6df" }}>{formatarValorBR(c.valor)}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
 
             {/* ── Score ── */}

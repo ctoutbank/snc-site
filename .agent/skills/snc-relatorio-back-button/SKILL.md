@@ -47,7 +47,7 @@ const datasetFallbackMap: Record<string, string> = {
   'historico-km': '/autoscore/historico-km',
   'crlve':        '/autoscore/crlve',
   'csv-completa': '/autoscore/csv-completa',
-  'credito':      '/busca/credito',
+  'credito':      '/busca/exposicao-financeira',
 };
 const fallbackPath = datasetFallbackMap[payload?.dataset ?? ''] ?? '/autoscore';
 ```
@@ -97,7 +97,7 @@ export function BackButton({ fallback = "/", color = "#D4A843" }) {
 
 Uso:
 - Datasets do AutoScore: `<BackButton fallback="/autoscore" />`
-- Dataset de crédito: `<BackButton fallback="/busca" />`
+- Dataset SCR: `<BackButton fallback="/busca" />`
 
 **⚠️ OBRIGATÓRIO:** Nunca passe `color="#5a6a7a"` (cinza) no `BackButton`. A borda âmbar (`#D4A843`, padrão do componente) é o padrão visual de todas as páginas de busca do AutoScore e `/busca/*`. Omitir a prop `color` usa o âmbar automaticamente.
 
@@ -119,7 +119,7 @@ Uso:
 | `historico-km` | `/autoscore/historico-km` | `/autoscore/historico-km` |
 | `crlve` | `/autoscore/crlve` | `/autoscore/crlve` |
 | `csv-completa` | `/autoscore/csv-completa` | `/autoscore/csv-completa` |
-| `credito` | `/busca/credito` | `/busca/credito` |
+| `credito` | `/busca/exposicao-financeira` | `/busca/exposicao-financeira` |
 
 > Nota: o dataset `leilao` usa a rota `/autoscore/leilao-score` (slug diferente do valor de dataset).
 
