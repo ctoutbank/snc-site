@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarVipCar, consultarPlacaFIPE, consultarProprietarioAtual, consultarLeilaoScore, APIBrasilError } from "@/lib/apibrasil";
 
 // ─── Estrutura real confirmada em homolog ─────────────────────────────────────
@@ -215,6 +216,9 @@ function mapearProprietarioParaVipCar(raw: Record<string, unknown>) {
 }
 
 export async function GET(req: NextRequest) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { searchParams } = new URL(req.url);
   const placa = (searchParams.get("placa") ?? "").trim();
 

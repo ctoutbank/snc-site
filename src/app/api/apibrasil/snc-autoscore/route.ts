@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { 
   consultarCsvCompleta, 
   consultarLeilaoScore, 
@@ -322,6 +323,8 @@ function mapearCrlve(raw: Record<string, any>) {
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const placa = (searchParams.get("placa") ?? "").trim();
+  const bloqueio = consultaRestrita(normalizarPlaca(placa));
+  if (bloqueio) return bloqueio;
 
   if (!placa) {
     return NextResponse.json({ error: "Informe a placa do veículo." }, { status: 400 });

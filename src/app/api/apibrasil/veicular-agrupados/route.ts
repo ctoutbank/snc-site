@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarVeicularAgrupados, APIBrasilError } from "@/lib/apibrasil";
 
 // ─── Route Handler ────────────────────────────────────────────────────────────
 export async function GET(req: NextRequest) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { searchParams } = new URL(req.url);
   const placa = (searchParams.get("placa") ?? "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
 

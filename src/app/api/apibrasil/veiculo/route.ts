@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarPlacaFIPE, APIBrasilError } from "@/lib/apibrasil";
 
 // ─── Tipos da resposta real da APIBrasil ──────────────────────────────────────
@@ -98,6 +99,9 @@ function mapearResultados(raw: APIBrasilVeiculoRaw) {
 
 // ─── Route Handler ────────────────────────────────────────────────────────────
 export async function GET(req: NextRequest) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { searchParams } = new URL(req.url);
   const placa = (searchParams.get("placa") ?? "").trim();
 

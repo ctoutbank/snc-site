@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarAnaliticoVeicular, APIBrasilError } from "@/lib/apibrasil";
 import { ANALITICO_VEICULAR_MOCK_CLEAN, ANALITICO_VEICULAR_MOCK_RESTRICTED } from "@/lib/mocks";
 
 export async function GET(req: NextRequest) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { searchParams } = new URL(req.url);
   const placa = (searchParams.get("placa") ?? "").trim();
 

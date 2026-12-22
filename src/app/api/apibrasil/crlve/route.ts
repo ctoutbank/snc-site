@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarCrlve } from "@/lib/apibrasil";
 import { CRLV_MOCK_CLEAN, CRLV_MOCK_RESTRICTED } from "@/lib/mocks";
 
 export async function POST(req: Request) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   try {
     const { placa, uf, homolog } = await req.json();
 

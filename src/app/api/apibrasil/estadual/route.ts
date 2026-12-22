@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarBaseEstadual, APIBrasilError } from "@/lib/apibrasil";
 
 // ─── Mapeamento ───────────────────────────────────────────────────────────────
@@ -59,6 +60,9 @@ function mapearBaseEstadual(raw: Record<string, any>) {
 // ─── GET Handler ──────────────────────────────────────────────────────────────
 
 export async function GET(req: NextRequest) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { searchParams } = new URL(req.url);
   const placa = (searchParams.get("placa") ?? "").trim();
   const isHomolog = process.env.APIBRASIL_HOMOLOG === "true";

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarSCRScore, APIBrasilError } from "@/lib/apibrasil";
 
 // ─── Tipos internos da resposta real da APIBrasil ───────────────────────────
@@ -88,6 +89,9 @@ function mapearResposta(raw: Record<string, unknown>) {
 
 // ─── Route Handler ────────────────────────────────────────────────────────────
 export async function GET(req: NextRequest) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { searchParams } = new URL(req.url);
   const documento = searchParams.get("documento") ?? "";
   const digits = documento.replace(/\D/g, "");

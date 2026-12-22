@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarCEP } from "@/lib/apibrasil";
 
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ cep: string }> }
 ) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { cep } = await params;
 
   if (!cep) {

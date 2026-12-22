@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { consultaRestrita } from "@/lib/consulta-restrita";
 import { consultarLeilaoScore, APIBrasilError } from "@/lib/apibrasil";
 
 // ─── Interfaces da resposta real ──────────────────────────────────────────────
@@ -176,6 +177,9 @@ const mockCheckList = {
 // ─── GET Handler ──────────────────────────────────────────────────────────────
 
 export async function GET(req: NextRequest) {
+  const bloqueio = consultaRestrita();
+  if (bloqueio) return bloqueio;
+
   const { searchParams } = new URL(req.url);
   const placa = (searchParams.get("placa") ?? "").trim();
   const isHomolog = process.env.APIBRASIL_HOMOLOG === "true";
