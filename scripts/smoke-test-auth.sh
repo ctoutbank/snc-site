@@ -1,78 +1,69 @@
 #!/usr/bin/env bash
-# Smoke test: garante que /auth/sign-in funciona end-to-end.
+# Smoke test do snc.consolle.one (só leitura): site no ar e login levando ao sistema.
 #
-# A página /auth/sign-in é proxiada do backend (outbank-one). Os chunks JS
-# referenciados no HTML vêm de /_next/static/* — esses chunks NÃO existem
-# no build do snc-site, devem ser servidos pelo backend.
+# Modelo atual (desde 91fce7c): o snc-site NÃO faz proxy para o sistema. Ele serve só o site institucional e
+# REDIRECIONA /auth/* e /login para o login do sistema em app.consolle.one/portal/login (next.config.ts).
 #
-# O middleware (src/middleware.ts) decide via Referer se um chunk deve ser
-# redirecionado para o backend. Este smoke test simula um browser real
-# enviando o Referer correto.
+# Confere:
+#   1. a home do site responde 200 e o JS dela carrega do próprio site (sem desvio pelo middleware);
+#   2. /auth/sign-in e /login terminam no login do sistema com 200;
+#   3. todos os arquivos JS do login do sistema respondem 200 (sem eles o formulário não aparece).
+# Sai com 0 só se tudo passar; senão, 1 com a lista do que falhou.
 #
 # Uso: ./scripts/smoke-test-auth.sh [https://snc.consolle.one]
-set -euo pipefail
+set -uo pipefail
 
 BASE="${1:-https://snc.consolle.one}"
-echo "🔍 Smoke test em: $BASE"
+LOGIN="${LOGIN_SISTEMA:-https://app.consolle.one/portal/login}"
+ORIGEM_LOGIN=$(echo "$LOGIN" | grep -oE '^https?://[^/]+')
+FALHAS=()
 
-# 1. /auth/sign-in retorna HTML com referência a chunks
-HTML=$(curl -sf "$BASE/auth/sign-in") || { echo "❌ /auth/sign-in não respondeu 2xx"; exit 1; }
-CHUNK=$(echo "$HTML" | grep -oE '/_next/static/chunks/[^"\\]+\.js' | head -1)
+ok()    { echo "  ✓ $1"; }
+falha() { echo "  ✗ $1"; FALHAS+=("$1"); }
 
-if [ -z "$CHUNK" ]; then
-  echo "❌ HTML de /auth/sign-in não contém referências a /_next/static — proxy /auth quebrou"
-  exit 1
-fi
-echo "  ✓ HTML carregou com chunk: $CHUNK"
+echo "🔍 Smoke test em: $BASE (login do sistema: $LOGIN)"
 
-# 2. O chunk DEVE carregar (via middleware → redirect para backend)
-# Simula um browser real: envia Referer da página /auth/sign-in
-HTTP=$(curl -sLo /dev/null -w "%{http_code}" \
-  -H "Referer: $BASE/auth/sign-in" \
-  "$BASE$CHUNK")
-
-if [ "$HTTP" != "200" ]; then
-  echo "❌ $CHUNK retornou $HTTP (com Referer de /auth/sign-in)"
-  echo "   O middleware em src/middleware.ts deveria ter redirecionado para o backend."
-  echo "   Verifique se PROXIED_PATHS no middleware ainda casa com /auth/."
-  exit 1
-fi
-echo "  ✓ Chunk carregou (200) via middleware → backend"
-
-# 3. Verificação adicional: chunk LOCAL com Referer da home deve servir 200 local
-HOME_HTML=$(curl -sf "$BASE/") || { echo "❌ Home / não respondeu 2xx"; exit 1; }
-LOCAL_CHUNK=$(echo "$HOME_HTML" | grep -oE '/_next/static/chunks/[^"\\]+\.js' | head -1)
-
+# 1. Home do site e o JS dela
+HOME_HTML=$(curl -sf --max-time 25 "$BASE/") && ok "home / respondeu 200" || falha "home / não respondeu 2xx"
+LOCAL_CHUNK=$(echo "${HOME_HTML:-}" | grep -oE '/_next/static/chunks/[^"\\]+\.js' | head -1)
 if [ -n "$LOCAL_CHUNK" ]; then
-  HTTP_LOCAL=$(curl -so /dev/null -w "%{http_code}" \
-    -H "Referer: $BASE/" \
-    "$BASE$LOCAL_CHUNK")
-  if [ "$HTTP_LOCAL" != "200" ]; then
-    echo "❌ Chunk local $LOCAL_CHUNK retornou $HTTP_LOCAL (esperado 200, sem redirect)"
-    echo "   O middleware está redirecionando chunks da home indevidamente."
-    exit 1
-  fi
-  echo "  ✓ Chunk local da home serve 200 (sem redirect indevido)"
-fi
-
-# 4. Auth health check: DB + tenant snc + JWT
-HEALTH=$(curl -sf "$BASE/api/health/auth" 2>/dev/null || echo "FAIL")
-if echo "$HEALTH" | grep -q '"ok":true'; then
-  MS=$(echo "$HEALTH" | grep -oE '"ms":[0-9]+' | grep -oE '[0-9]+')
-  echo "  ✓ Auth health: DB + tenant snc + JWT OK (${MS}ms)"
+  HTTP_LOCAL=$(curl -so /dev/null -w "%{http_code}" --max-time 25 -H "Referer: $BASE/" "$BASE$LOCAL_CHUNK")
+  [ "$HTTP_LOCAL" = "200" ] && ok "JS da home carrega do próprio site (200)" || falha "JS da home $LOCAL_CHUNK respondeu $HTTP_LOCAL (esperado 200, sem desvio)"
 else
-  echo "❌ /api/health/auth falhou: $HEALTH"
-  echo "   Verifique: DB connection, tenant 'snc' em customer_customization, JWT_SECRET."
-  exit 1
+  falha "HTML da home sem referência a /_next/static/chunks"
 fi
 
-# 5. forgot-password acessível (era 404 antes de mai/2026)
-FP_CODE=$(curl -so /dev/null -w "%{http_code}" "$BASE/forgot-password")
-if [ "$FP_CODE" != "200" ]; then
-  echo "❌ /forgot-password retornou $FP_CODE (esperado 200)"
-  echo "   Verifique rewrite /forgot-password → outbank.cloud em snc-site/next.config.ts"
+# 2. Rotas de login levam ao sistema
+for rota in /auth/sign-in /login; do
+  RES=$(curl -s -o /dev/null -L --max-time 25 -w "%{http_code} %{url_effective}" "$BASE$rota")
+  CODIGO=${RES%% *}; FINAL=${RES#* }
+  if [ "$CODIGO" = "200" ] && [ "$FINAL" = "$LOGIN" ]; then
+    ok "$rota → $LOGIN (200)"
+  else
+    falha "$rota terminou em $FINAL com $CODIGO (esperado $LOGIN com 200)"
+  fi
+done
+
+# 3. JS do login do sistema
+LOGIN_HTML=$(curl -sfL --max-time 25 "$LOGIN") || falha "login do sistema não respondeu 2xx"
+CHUNKS=$(echo "${LOGIN_HTML:-}" | grep -oE 'src="[^"]*/_next/static/[^"]+"' | sed 's/^src="//;s/"$//' | grep -E '\.js(\?|$)' | sort -u)
+if [ -z "$CHUNKS" ]; then
+  falha "HTML do login do sistema sem arquivos JS do Next"
+else
+  TOTAL=0; BONS=0
+  while read -r c; do
+    [ -z "$c" ] && continue
+    TOTAL=$((TOTAL + 1))
+    case "$c" in http*) URL="$c" ;; *) URL="$ORIGEM_LOGIN$c" ;; esac
+    S=$(curl -so /dev/null -w "%{http_code}" --max-time 15 "$URL")
+    if [ "$S" = "200" ]; then BONS=$((BONS + 1)); else falha "JS do login $c respondeu $S"; fi
+  done <<< "$CHUNKS"
+  [ "$BONS" = "$TOTAL" ] && ok "login do sistema: $BONS de $TOTAL arquivos JS com 200"
+fi
+
+if [ ${#FALHAS[@]} -gt 0 ]; then
+  echo "❌ Smoke test falhou (${#FALHAS[@]}):"
+  printf '   - %s\n' "${FALHAS[@]}"
   exit 1
 fi
-echo "  ✓ /forgot-password acessível (200)"
-
 echo "✅ Smoke test passou"

@@ -26,8 +26,9 @@
 Os seguintes recursos **NUNCA podem ser sacrificados, quebrados ou ficar fora do ar** por nenhum comando, refactor, simplificação, "limpeza" ou qualquer outra mudança:
 
 1. **`https://snc.consolle.one/`** — landing page institucional do SNC
-2. **`https://snc.consolle.one/auth/sign-in`** — área de login (proxiada para outbank-one)
-3. **Qualquer rota proxiada que afeta o login**: `/auth/*`, `/portal/*`, `/api/*`, `/_next/static/*`
+2. **`https://snc.consolle.one/auth/sign-in`** — leva ao login do sistema em `https://app.consolle.one/portal/login`
+   (redirecionamento em `next.config.ts`, sem proxy, desde `91fce7c`)
+3. **Tudo que leva ao login**: os redirecionamentos de `/auth/*` e `/login`, e o `middleware.ts` (`/_next/static/*`)
 
 ## Antes de qualquer mudança que possa afetar esses recursos, PARE e AVISE o usuário
 
@@ -50,7 +51,8 @@ Antes de fechar qualquer task que tocou nos itens acima, rodar:
 ./scripts/smoke-test-auth.sh https://snc.consolle.one
 ```
 
-Esse teste verifica end-to-end que `/auth/sign-in` carrega HTML + chunks JS sem 404.
+Esse teste (só leitura) confere: a home e o JS dela; `/auth/sign-in` e `/login` terminando no login do sistema com 200;
+e todos os arquivos JS do login do sistema com 200. Sai com 1 e a lista do que falhou se algo não estiver certo.
 
 ## Histórico de quebras (para não repetir)
 
@@ -59,6 +61,8 @@ Esse teste verifica end-to-end que `/auth/sign-in` carrega HTML + chunks JS sem 
 ## Arquitetura crítica (resumo)
 
 - `snc-site` (este repo) → serve `snc.consolle.one`. Landing page Next.js standalone.
-- `outbank-one` (`/Users/denisonzimmerdaluz/Documents/outbank-one`) → serve `outbank.cloud`. Tem o app real (auth, portal, banco de dados, relatórios).
-- `snc-site` proxia `/auth`, `/portal`, `/api`, `/_next/static`, `/relatorio` para `outbank-one`.
+- `outbank-one` (`/Users/denisonzimmerdaluz/Projetos/outbank-one`) → serve `outbank.cloud`. Tem o app real (auth, portal, banco de dados, relatórios).
+- O sistema (login e portal) está em `app.consolle.one` (`/portal/*`). Desde `91fce7c` o `snc-site` NÃO faz proxy: só
+  redireciona `/auth/*` e `/login` para `https://app.consolle.one/portal/login`. O `middleware.ts` (desvio de
+  `/_next/static/*` por Referer de `/auth` ou `/portal`) ficou do modelo antigo; mexer nele exige aviso.
 - O domínio oficial do produto é `consolle.one` e seus ISOs (`snc.consolle.one` é um deles). `outbank.cloud` é apenas um nome de domínio do mesmo backend.

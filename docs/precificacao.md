@@ -18,8 +18,8 @@ Você provavelmente está lendo isto **dentro do repo `snc-site`**. Atenção:
 
 | O que | Repo | Caminho absoluto |
 |---|---|---|
-| Esta documentação | `snc-site` | `/Users/denisonzimmerdaluz/Documents/snc-site/docs/precificacao.md` |
-| Implementação da tela + lógica de preço | `outbank-one` | `/Users/denisonzimmerdaluz/Documents/outbank-one` |
+| Esta documentação | `snc-site` | `/Users/denisonzimmerdaluz/Projetos/snc-site/docs/precificacao.md` |
+| Implementação da tela + lógica de preço | `outbank-one` | `/Users/denisonzimmerdaluz/Projetos/outbank-one` |
 | Regra de proxy que expõe a tela | `snc-site` | `next.config.ts` (rewrites) |
 
 Todos os caminhos de arquivo neste documento prefixados com `outbank-one/…`
