@@ -13,7 +13,7 @@
  */
 
 import { getResend } from '@/lib/resend';
-import { gerarUrlRelatorio } from '@/lib/relatorio';
+import { gerarProtocolo, gerarRelatorioId, urlRelatorio } from '@/lib/relatorio';
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 
@@ -366,15 +366,10 @@ export async function enviarEmailAutoScore(
   data: AutoScoreEmailData,
   placa: string
 ) {
-  const { url, protocolo } = await gerarUrlRelatorio(
-    'snc-autoscore',
-    placa,
-    'PLACA',
-    data as Record<string, unknown>
-  );
+  const protocolo = gerarProtocolo(gerarRelatorioId());
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://snc.consolle.one';
-  const fullUrl = `${baseUrl}${url}`;
+  const fullUrl = `${baseUrl}${urlRelatorio('snc-autoscore', placa)}`;
   const html = gerarHtmlEmailAutoScore(data, placa, protocolo, fullUrl);
 
   const attachments: { filename: string; content: string }[] = [];

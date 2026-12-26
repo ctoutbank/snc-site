@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
+import { VEICULAR_AGRUPADOS_MOCK } from "@/lib/mocks";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
@@ -127,38 +128,14 @@ export function BuscaVeicularAgrupadosPanel() {
     }
   }, [placa, salvar]);
 
-  const handleExemplo = useCallback(async () => {
-    const placaSim = "SDD-4545";
-    const mockData: VeicularAgrupadosResult = {
-      veiculo: {
-        placa: "SDD4545", marca_modelo: "VW/FOX 1.0 GII",
-        ano_fabricacao: "2012", ano_modelo: "2013", cor: "VERMELHA",
-        combustivel: "ALCOOL/GASOLINA", chassi: "9BFZF55A0E8008912",
-        renavam: "00456789012", motor: "CCC178906",
-        municipio: "CURITIBA", uf: "PR", especie: "PASSAGEIRO",
-        tipo: "AUTOMOVEL", carroceria: "HATCH", potencia: "76CV",
-        cilindrada: "999", capacidade_passageiros: "5",
-        procedencia: "NACIONAL", situacao: "CIRCULACAO",
-      },
-      fipe: {
-        codigo_fipe: "005340-6", marca: "VW - VOLKSWAGEN",
-        modelo: "FOX 1.0 MI TOTAL FLEX 8V 5P", ano_modelo: "2013 Gasolina",
-        combustivel: "GASOLINA", valor: "R$ 32.457,00",
-        referencia: "junho de 2025",
-      },
-      proprietario: {
-        nome: "JOÃO DA SILVA", documento: "***456789**",
-        tipo_documento: "CPF", municipio: "CURITIBA", uf: "PR",
-        data_atualizacao: "15/03/2024",
-      },
-    };
+  const handleExemplo = useCallback(() => {
+    const placaSim = "XXX-0000";
     setPlaca(placaSim);
-    setResultado(mockData);
+    setResultado(VEICULAR_AGRUPADOS_MOCK);
     setErro(null);
     setIsFromHistory(false);
 
-    const { url } = await gerarUrlRelatorio("veicular-agrupados", placaSim, "PLACA", mockData as unknown as Record<string, unknown>);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("veicular-agrupados", placaSim), "_blank");
   }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -296,13 +273,9 @@ export function BuscaVeicularAgrupadosPanel() {
             </div>
             <button
               id="agrupados-gerar-relatorio-btn"
-              onClick={async () => {
+              onClick={() => {
                 const clean = placa.replace(/[^A-Z0-9]/g, "");
-                const { url } = await gerarUrlRelatorio(
-                  "veicular-agrupados", clean, "PLACA",
-                  resultado as unknown as Record<string, unknown>
-                );
-                window.open(url, "_blank");
+                window.open(urlRelatorio("veicular-agrupados", clean), "_blank");
               }}
               style={isFromHistory ? {
                 padding: "12px 24px", background: "rgba(255,255,255,0.04)", color: "#cfd6df",

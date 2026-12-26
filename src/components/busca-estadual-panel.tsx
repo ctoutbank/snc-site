@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { ESTADUAL_MOCK_CLEAN, ESTADUAL_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -155,7 +155,7 @@ export function BuscaEstadualPanel() {
     }
   }, [placa, salvar]);
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? ESTADUAL_MOCK_CLEAN : ESTADUAL_MOCK_RESTRICTED;
@@ -164,8 +164,7 @@ export function BuscaEstadualPanel() {
     setResultado(mockData as unknown as EstadualResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("estadual", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("estadual", placaSimulada), "_blank");
   }, []);
 
   const r = resultado;
@@ -322,10 +321,9 @@ export function BuscaEstadualPanel() {
                 </span>
               </div>
               <button
-                onClick={async () => {
+                onClick={() => {
                   const clean = placa.replace(/[^A-Z0-9]/g, "");
-                  const { url } = await gerarUrlRelatorio("estadual", clean, "PLACA", r as unknown as Record<string, unknown>);
-                  window.open(url, "_blank");
+                  window.open(urlRelatorio("estadual", clean), "_blank");
                 }}
                 style={isFromHistory ? {
                   padding: "12px 24px", background: "rgba(255,255,255,0.04)", color: "#cfd6df",

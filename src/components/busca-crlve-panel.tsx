@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { CRLV_MOCK_CLEAN, CRLV_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -196,7 +196,7 @@ export default function BuscaCrlvePanel() {
     }
   }, [placa, uf, salvar]);
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const mockData  = cenario === "clean" ? CRLV_MOCK_CLEAN : CRLV_MOCK_RESTRICTED;
     const placaMock = cenario === "clean" ? "XXX-0000" : "XXX-1111";
     // Popula o card do painel com os dados do mock (mesmo dado que aparece no relatório)
@@ -205,15 +205,13 @@ export default function BuscaCrlvePanel() {
     setResult(mapped);
     setError(null);
     // Abre o relatório em nova aba
-    const { url }   = await gerarUrlRelatorio("crlve", placaMock, "PLACA", mockData.data);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("crlve", placaMock), "_blank");
   }, []);
 
-  const handleGerarRelatorio = useCallback(async () => {
+  const handleGerarRelatorio = useCallback(() => {
     if (!result) return;
     const doc     = result.veiculo?.placa || placa;
-    const { url } = await gerarUrlRelatorio("crlve", doc, "PLACA", result);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("crlve", doc), "_blank");
   }, [result, placa]);
 
   const handleDownloadPDF = useCallback(async () => {

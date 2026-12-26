@@ -1,35 +1,24 @@
 import { Fragment } from 'react';
 import Script from "next/script";
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { gerarProtocolo, gerarSha256, DATASET_META, type RelatorioPayload, type DatasetTipo } from '@/lib/relatorio';
+import { relatorioDeExemplo } from '@/lib/relatorio-exemplos';
+import { FaixaExemplo } from '@/components/faixa-exemplo';
 import { CrlveDownloadButton } from '@/components/crlve-download-button';
 
 
-// ─── Deserialização server-side ────────────────────────────────────────────────
-function deserializar(d: string): RelatorioPayload | null {
-  try {
-    const b64 = d.replace(/-/g, '+').replace(/_/g, '/');
-    const padded = b64 + '=='.slice(0, (4 - (b64.length % 4)) % 4);
-    const json = Buffer.from(padded, 'base64').toString('utf-8');
-    const parsed = JSON.parse(json) as RelatorioPayload;
-    if (!parsed.dataset || !parsed.documento || !parsed.resultado) return null;
-    return parsed;
-  } catch { return null; }
-}
-
 interface Props {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ d?: string }>;
 }
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const { d } = await searchParams;
-  const payload = d ? deserializar(d) : null;
-  const meta = payload ? DATASET_META[payload.dataset] : null;
+  const exemplo = relatorioDeExemplo(id);
   return {
-    title: meta ? `SNC · ${meta.titulo} · ${gerarProtocolo(id)}` : `SNC · Relatório ${id}`,
-    description: meta?.subtitulo ?? 'Relatório oficial SNC.',
+    title: exemplo ? `Exemplo · ${DATASET_META[exemplo.dataset].titulo}` : 'Relatório não encontrado',
+    description: 'Relatório de exemplo, com dados fictícios.',
+    robots: { index: false },
   };
 }
 
@@ -5408,25 +5397,22 @@ const TOOLBAR_JS = `
 `;
 
 // ─── Página principal ─────────────────────────────────────────────────────────
-export default async function RelatorioPage({ params, searchParams }: Props) {
+export default async function RelatorioPage({ params }: Props) {
   const { id } = await params;
-  const { d } = await searchParams;
+  const payload = relatorioDeExemplo(id);
+  if (!payload) notFound();
 
-  const payload = d ? deserializar(d) : null;
-  const protocolo = gerarProtocolo(id, payload ? new Date(payload.emitidoEm) : undefined);
-
-  // Se o payload não trouxer hash pré-computado, gera server-side
-  let sha256Hash = payload?.hash ?? null;
-  if (payload && !sha256Hash) {
-    sha256Hash = await gerarSha256(payload.resultado, payload.emitidoEm);
-  }
-  const meta = payload ? DATASET_META[payload.dataset] : null;
+  const protocolo = gerarProtocolo(id, new Date(payload.emitidoEm));
+  const sha256Hash = await gerarSha256(payload.resultado, payload.emitidoEm);
+  const meta = DATASET_META[payload.dataset];
 
   const docLimpo = (payload?.documento ?? '').replace(/[^A-Z0-9]/g, '');
   const constarRoubo = docLimpo === 'ROB0190' || ((payload?.resultado?.rouboFurto ?? {}) as Record<string, unknown>).declaracao === true;
 
+  const emissao = new Date(payload.emitidoEm);
+  const dataConsulta = emissao.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
   const emitidoEm = payload
-    ? new Date(payload.emitidoEm).toLocaleString('pt-BR', {
+    ? emissao.toLocaleString('pt-BR', {
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo',
       }).toUpperCase() + ' BRT'
@@ -5474,7 +5460,7 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
       <div className="r-tb">
         <div className="left">
           <span className="ref">Documento <strong>Nº {protocolo}</strong></span>
-          <span className="ref" style={{ opacity: 0.6 }}>Versão Digital · Autenticada</span>
+          <span className="ref" style={{ opacity: 0.6 }}>Exemplo · Dados fictícios</span>
         </div>
         <div className="right">
           <button type="button" className="r-btn" data-action="back" data-fallback={fallbackPath}>← Voltar</button>
@@ -5485,13 +5471,14 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
       <Script id="toolbar-js" dangerouslySetInnerHTML={{ __html: TOOLBAR_JS }} />
 
       <div className="print-running-sig" aria-hidden="true">
-        <span className="lbl">§ SHA-256</span>
-        <span>{sha256Hash ? `${sha256Hash.slice(0,16)}…${sha256Hash.slice(-8)}` : `snc-${id}`}</span>
+        <span className="lbl">Exemplo · Dados fictícios</span>
+        <span>{`${sha256Hash.slice(0,16)}…${sha256Hash.slice(-8)}`}</span>
         <span className="lbl">PROTOCOLO {protocolo}</span>
       </div>
 
       <div className="r-page">
-        <div className="r-wm">SNC · {payload?.dataset === 'credito' ? 'EXPOSICAO-FINANCEIRA' : payload?.dataset?.toUpperCase() ?? 'RELATÓRIO'}</div>
+        <div className="r-wm">SNC · EXEMPLO</div>
+        <FaixaExemplo />
 
         {/* HEADER — idêntico ao /exemplo, com suporte a alertas */}
         <header className="r-head" style={constarRoubo ? { background: '#3b0808', borderBottomColor: '#ff2c36' } : {}}>
@@ -5501,7 +5488,7 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
               <div className="sep" />
               <div>
                 <div className="t1">Sistema Nacional de Conformidade</div>
-                <div className="t2">Relatório oficial de consulta</div>
+                <div className="t2">Relatório de exemplo · Dados fictícios</div>
               </div>
             </div>
             <div className="r-did">
@@ -5647,14 +5634,14 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
                 <div><div className="l">Proprietário Atual</div><div className="v">{nomeProp}</div></div>
                 <div><div className="l">CPF/CNPJ</div><div className="v">{docProp}</div></div>
                 <div><div className="l">Município/UF</div><div className="v">{munUf}</div></div>
-                <div><div className="l">Data da consulta</div><div className="v">{new Date().toLocaleDateString('pt-BR')}</div></div>
+                <div><div className="l">Data da consulta</div><div className="v">{dataConsulta}</div></div>
               </>
             );
           })()}
           {payload?.dataset === 'leilao' && (
             <div style={{ marginLeft: 'auto', flex: 'none', textAlign: 'right', paddingRight: 56 }}>
               <div className="l">Data da consulta</div>
-              <div className="v">{new Date().toLocaleDateString('pt-BR')} — {new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', hour12: false })}</div>
+              <div className="v">{dataConsulta} — {emissao.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Sao_Paulo' })}</div>
             </div>
           )}
           {payload?.dataset === 'renajud' && (() => {
@@ -5665,7 +5652,7 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
                 <div><div className="l">Veículo</div><div className="v">{v(renVei.marcaModelo || "VW/FOX 1.0 GII")}</div></div>
                 <div><div className="l">Nº Processo</div><div className="v">{v(renData.processo)}</div></div>
                 <div><div className="l">Tribunal</div><div className="v">{v(renData.tribunal)}</div></div>
-                <div style={{ marginLeft: 'auto', flex: 'none', textAlign: 'right', paddingRight: 56 }}><div className="l">Data da consulta</div><div className="v">{new Date().toLocaleDateString('pt-BR')}</div></div>
+                <div style={{ marginLeft: 'auto', flex: 'none', textAlign: 'right', paddingRight: 56 }}><div className="l">Data da consulta</div><div className="v">{dataConsulta}</div></div>
               </>
             );
           })()}
@@ -5674,16 +5661,6 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
           )}
         </div>
 
-        {!payload ? (
-          <section className="r-sec">
-            <div className="r-sh"><div className="num">§ ERR</div><h2>Relatório indisponível</h2></div>
-            <p style={{ color: 'var(--ink2)', fontSize: 13, lineHeight: 1.7 }}>
-              Não foi possível decodificar os dados deste relatório. O link pode estar corrompido.<br />
-              Retorne à consulta e clique em <strong>⎙ Gerar Relatório</strong> novamente.
-            </p>
-          </section>
-        ) : (
-          <>
             {/* §01 SUMÁRIO */}
             <section className="r-sec">
               <div className="r-sh">
@@ -6009,7 +5986,7 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
               <div className="left">
                 <div className="lbl">§ Validade jurídica &amp; autenticação</div>
                 <p>Este documento é emitido de forma automatizada pelo Sistema Nacional de Conformidade — SNC, plataforma de inteligência documental que agrega, padroniza e unifica registros provenientes de bases de dados públicas e privadas, mediante requisição autorizada com finalidade declarada. O tratamento dos dados observa a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, art. 7º, incisos II, V e X; art. 11, II, &quot;d&quot;; art. 18), o Marco Civil da Internet (Lei nº 12.965/2014, art. 7º) e a Resolução BACEN nº 4.893/2021. Toda informação consolidada é rastreável à fonte primária e apresentada sem alteração de conteúdo.</p>
-                <p>O parecer tem validade de 30 dias corridos a partir da data de emissão. Protocolo: <strong>{protocolo}</strong>.</p>
+                <p>O parecer tem validade de 30 dias corridos a partir da data de emissão. Protocolo: <strong>{protocolo}</strong>. Este exemplar é uma demonstração com dados fictícios.</p>
               </div>
               <div className="right">
                 <div className="r-sig-seal"><img src="/snc-shield.png" alt="SNC" style={{ height: 38, width: 'auto', opacity: 0.85 }} /></div>
@@ -6024,8 +6001,6 @@ export default async function RelatorioPage({ params, searchParams }: Props) {
               <span>{meta?.titulo ?? 'Relatório'} · {formatarPlacaExibicao(payload.documento)}</span>
               <span>Protocolo {protocolo}</span>
             </div>
-          </>
-        )}
       </div>
     </>
   );

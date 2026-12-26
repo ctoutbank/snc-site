@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { CSV_COMPLETA_MOCK_CLEAN, CSV_COMPLETA_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -190,7 +190,7 @@ export default function BuscaCsvCompletaPanel() {
     }
   }, [placa, salvar]);
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const mockData  = cenario === "clean" ? CSV_COMPLETA_MOCK_CLEAN : CSV_COMPLETA_MOCK_RESTRICTED;
     const placaMock = cenario === "clean" ? "XXX-0000" : "XXX-1111";
     // Popula o card do panel com os dados do mock (mesmo dado que aparece no relatório)
@@ -198,15 +198,13 @@ export default function BuscaCsvCompletaPanel() {
     setResult(mockData.data as CsvCompletaResult);
     setError(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("csv-completa", placaMock, "PLACA", mockData.data);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("csv-completa", placaMock), "_blank");
   }, []);
 
-  const handleGerarRelatorio = useCallback(async () => {
+  const handleGerarRelatorio = useCallback(() => {
     if (!result) return;
     const doc     = result.veicular?.proprietario_atual_veiculo?.placa || placa;
-    const { url } = await gerarUrlRelatorio("csv-completa", doc, "PLACA", result);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("csv-completa", doc), "_blank");
   }, [result, placa]);
 
   // ─── Extrair sub-objetos ───────────────────────────────────────────────────

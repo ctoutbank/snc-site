@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { RENAJUD_MOCK_CLEAN, RENAJUD_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -126,7 +126,7 @@ export function BuscaRenajudPanel() {
     if (e.key === "Enter") handleBuscar();
   };
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? RENAJUD_MOCK_CLEAN : RENAJUD_MOCK_RESTRICTED;
@@ -135,8 +135,7 @@ export function BuscaRenajudPanel() {
     setResultado(mockData as unknown as RenajudResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("renajud", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("renajud", placaSimulada), "_blank");
   }, []);
 
   const r = resultado;
@@ -297,12 +296,8 @@ export function BuscaRenajudPanel() {
               </span>
             </div>
             <button
-              onClick={async () => {
-                const { url } = await gerarUrlRelatorio(
-                  "renajud", placa, "PLACA",
-                  { data: r } as unknown as Record<string, unknown>
-                );
-                window.open(url, "_blank");
+              onClick={() => {
+                window.open(urlRelatorio("renajud", placa), "_blank");
               }}
               style={{
                 padding: "12px 24px", background: COR_ACCENT, color: "#0A1628",

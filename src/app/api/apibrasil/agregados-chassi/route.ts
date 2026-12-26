@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     if (isHomolog || !raw.data?.veiculo) {
       // Mock para fins de homologação / testes
       veiculo = {
-        placa: "SDD4545",
+        placa: "XXX0000",
         marca_modelo: "VW/FOX 1.0 GII",
         ano_fabricacao: "2012",
         ano_modelo: "2013",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { ANALITICO_VEICULAR_MOCK_CLEAN, ANALITICO_VEICULAR_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -148,15 +148,14 @@ export function BuscaAnaliticoVeicularPanel() {
     }
   }, [placa, salvar]);
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? ANALITICO_VEICULAR_MOCK_CLEAN : ANALITICO_VEICULAR_MOCK_RESTRICTED;
     setPlaca(placaSimulada);
     setResultado(mockData as unknown as AnaliticoVeicularResult);
     setErro(null);
-    const { url } = await gerarUrlRelatorio("analitico-veicular", placaSimulada, "PLACA", mockData as unknown as Record<string, unknown>);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("analitico-veicular", placaSimulada), "_blank");
   }, []);
 
   const r = resultado;
@@ -322,10 +321,9 @@ export function BuscaAnaliticoVeicularPanel() {
               })()}
             </div>
             <button
-              onClick={async () => {
+              onClick={() => {
                 const clean = placa.replace(/[^A-Z0-9]/g, "");
-                const { url } = await gerarUrlRelatorio("analitico-veicular", clean, "PLACA", r as unknown as Record<string, unknown>);
-                window.open(url, "_blank");
+                window.open(urlRelatorio("analitico-veicular", clean), "_blank");
               }}
               style={{
                 padding: "12px 24px", background: COR_ACCENT, color: "#0a1628",

@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
         ano_modelo: "2013",
         cor: "VERMELHA",
         combustivel: "ALCOOL/GASOLINA",
-        chassi: "9BFZF55A0E8008912",
+        chassi: "9BWZZZ377VT000000",
         renavam: "00456789012",
         motor: "CCC178906",
         municipio: "CURITIBA",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { GRAVAME_MOCK_CLEAN, GRAVAME_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -128,7 +128,7 @@ export function BuscaGravamePanel() {
     if (e.key === "Enter") handleBuscar();
   };
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? GRAVAME_MOCK_CLEAN : GRAVAME_MOCK_RESTRICTED;
@@ -137,8 +137,7 @@ export function BuscaGravamePanel() {
     setResultado(mockData as unknown as GravameResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("gravame", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("gravame", placaSimulada), "_blank");
   }, []);
 
   const r = resultado;
@@ -298,12 +297,8 @@ export function BuscaGravamePanel() {
               </span>
             </div>
             <button
-              onClick={async () => {
-                const { url } = await gerarUrlRelatorio(
-                  "gravame", placa, "PLACA",
-                  { data: r } as unknown as Record<string, unknown>
-                );
-                window.open(url, "_blank");
+              onClick={() => {
+                window.open(urlRelatorio("gravame", placa), "_blank");
               }}
               style={{
                 padding: "12px 24px", background: COR_ACCENT, color: "#0A1628",

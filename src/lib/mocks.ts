@@ -1143,3 +1143,67 @@ export const ANALITICO_VEICULAR_MOCK_RESTRICTED = {
   },
   _status: "restricted",
 };
+
+// ─── AGREGADOS (básica, base própria, por chassi e agrupados) ───────────────
+export const AGREGADOS_MOCK = {
+  veiculo: {
+    placa: "XXX0000",
+    marca_modelo: "VW/FOX 1.0 GII",
+    ano_fabricacao: "2012",
+    ano_modelo: "2013",
+    cor: "VERMELHA",
+    combustivel: "ALCOOL/GASOLINA",
+    chassi: "9BWZZZ377VT000000",
+    renavam: "00456789012",
+    motor: "CCC178906",
+    municipio: "CURITIBA",
+    uf: "PR"
+  }
+};
+
+export const AGREGADOS_CHASSI_MOCK = {
+  veiculo: {
+    placa: "XXX0000",
+    marca_modelo: "VW/FOX 1.0 GII",
+    ano_fabricacao: "2012",
+    ano_modelo: "2013",
+    cor: "VERMELHA",
+    combustivel: "ALCOOL/GASOLINA",
+    chassi: "9BWZZZ377VT000000",
+    renavam: "00456789012",
+    motor: "CCC178906",
+    municipio: "CURITIBA",
+    uf: "PR",
+    especie: "PASSAGEIRO",
+    tipo: "AUTOMOVEL",
+    carroceria: "HATCH",
+    potencia: "76CV",
+    cilindrada: "999",
+    capacidade_passageiros: "5",
+    procedencia: "NACIONAL",
+  }
+};
+
+export const VEICULAR_AGRUPADOS_MOCK = {
+  veiculo: {
+    placa: "XXX0000", marca_modelo: "VW/FOX 1.0 GII",
+    ano_fabricacao: "2012", ano_modelo: "2013", cor: "VERMELHA",
+    combustivel: "ALCOOL/GASOLINA", chassi: "9BWZZZ377VT000000",
+    renavam: "00456789012", motor: "CCC178906",
+    municipio: "CURITIBA", uf: "PR", especie: "PASSAGEIRO",
+    tipo: "AUTOMOVEL", carroceria: "HATCH", potencia: "76CV",
+    cilindrada: "999", capacidade_passageiros: "5",
+    procedencia: "NACIONAL", situacao: "CIRCULACAO",
+  },
+  fipe: {
+    codigo_fipe: "005340-6", marca: "VW - VOLKSWAGEN",
+    modelo: "FOX 1.0 MI TOTAL FLEX 8V 5P", ano_modelo: "2013 Gasolina",
+    combustivel: "GASOLINA", valor: "R$ 32.457,00",
+    referencia: "junho de 2025",
+  },
+  proprietario: {
+    nome: "JOÃO DA SILVA", documento: "***456789**",
+    tipo_documento: "CPF", municipio: "CURITIBA", uf: "PR",
+    data_atualizacao: "15/03/2024",
+  },
+};

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, Fragment, useMemo } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { CrlveDownloadButton } from "@/components/crlve-download-button";
 
@@ -757,9 +757,8 @@ export function BuscaSncAutoScorePanel() {
               </span>
             </div>
             <button
-              onClick={async () => {
-                const { url } = await gerarUrlRelatorio("snc-autoscore", r.identificacao?.placa ?? "", "PLACA", r as unknown as Record<string, unknown>);
-                window.open(url, "_blank");
+              onClick={() => {
+                window.open(urlRelatorio("snc-autoscore", r.identificacao?.placa ?? ""), "_blank");
               }}
               style={{
                 padding: "12px 24px", background: COR_ACCENT, color: "#0a1628",

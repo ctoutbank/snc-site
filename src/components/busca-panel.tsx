@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 
 // ─── Tipos (alinhados com a resposta real da APIBrasil) ───────────────────────
 type TipoDoc = "CPF" | "CNPJ";
@@ -374,14 +374,8 @@ export function BuscaPanel() {
           <div style={{ marginTop: 2, padding: "20px 0", display: "flex", justifyContent: "flex-end" }}>
             <button
               id="credito-gerar-relatorio-btn"
-              onClick={async () => {
-                const { url } = await gerarUrlRelatorio(
-                  "credito",
-                  valor,
-                  tipo,
-                  resultado as unknown as Record<string, unknown>
-                );
-                window.open(url, "_blank");
+              onClick={() => {
+                window.open(urlRelatorio("credito", valor), "_blank");
               }}
               style={{
                 padding: "14px 28px",

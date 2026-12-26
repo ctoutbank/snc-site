@@ -1,12 +1,7 @@
 /**
- * relatorio.ts — Utilitários para geração de relatórios SNC
+ * relatorio.ts — Tipos, protocolo e títulos dos relatórios SNC
  *
- * Arquitetura sem banco de dados:
- *   Os dados da consulta são serializados em Base64 e embutidos na URL.
- *   A rota /relatorio/snc/[id] lê e renderiza diretamente a partir da URL.
- *
- * Formato da URL gerada:
- *   /relatorio/snc/[id8chars]?d=[base64]
+ * O site só abre os relatórios de exemplo, do catálogo em relatorio-exemplos.ts.
  */
 
 export type DatasetTipo =
@@ -40,8 +35,6 @@ export interface RelatorioPayload {
   emitidoEm: string;
   /** Dados do resultado (tipagem livre por dataset) */
   resultado: Record<string, unknown>;
-  /** SHA-256 hex string de integridade (64 chars) */
-  hash?: string;
 }
 
 // ─── Geração de ID curto ──────────────────────────────────────────────────────
@@ -85,88 +78,21 @@ export async function gerarSha256(resultado: Record<string, unknown>, emitidoEm:
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// ─── Serialização / deserialização ────────────────────────────────────────────
+// ─── Endereço do relatório ────────────────────────────────────────────────────
 
-/**
- * Serializa o payload do relatório para Base64 URL-safe.
- * Usa btoa() nativo (browser + Node), convertendo para URL-safe manualmente.
- */
-export function serializarDados(payload: RelatorioPayload): string {
-  // Cria uma cópia rasa do payload e do resultado para evitar efeitos colaterais
-  const payloadCopy = {
-    ...payload,
-    resultado: payload.resultado ? { ...payload.resultado } : {}
-  };
-  // Remove _raw para evitar estouro do limite de tamanho da URL (Bug A)
-  delete payloadCopy.resultado._raw;
+/** Placas e chassi fictícios dos botões de exemplo. */
+const EXEMPLOS_SEM_RESTRICAO = ["XXX0000", "SNC2026", "9BWZZZ377VT000000"];
+const EXEMPLOS_COM_RESTRICAO = ["XXX1111", "SNC1990"];
+/** Produtos sem exemplo próprio abrem o exemplo geral, o do AutoScore. */
+const SEM_EXEMPLO_PROPRIO: DatasetTipo[] = ["snc-autoscore", "veiculo", "credito"];
 
-  const json = JSON.stringify(payloadCopy);
-  // btoa é suportado em browser e Node 16+
-  const b64 = btoa(unescape(encodeURIComponent(json)));
-  // Converte para URL-safe: + → -, / → _, remove =
-  return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
-}
-
-/**
- * Deserializa o Base64 URL-safe de volta para o payload tipado.
- * Funciona tanto no browser (atob) quanto no Node.js (Buffer).
- * Retorna null em caso de erro de parsing.
- */
-export function deserializarDados(base64: string): RelatorioPayload | null {
-  try {
-    // Reconverte de URL-safe para Base64 padrão + padding
-    const b64 = base64.replace(/-/g, "+").replace(/_/g, "/");
-    const padded = b64 + "==".slice(0, (4 - (b64.length % 4)) % 4);
-
-    let json: string;
-    if (typeof Buffer !== "undefined") {
-      // Node.js (server-side / Next.js SSR)
-      json = Buffer.from(padded, "base64").toString("utf-8");
-    } else {
-      // Browser
-      json = decodeURIComponent(escape(atob(padded)));
-    }
-
-    const parsed = JSON.parse(json) as RelatorioPayload;
-    if (!parsed.dataset || !parsed.documento || !parsed.resultado) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-// ─── Geração da URL do relatório ─────────────────────────────────────────────
-
-/**
- * Gera a URL completa do relatório.
- * Uso: window.open(gerarUrlRelatorio(...), "_blank")
- */
-export async function gerarUrlRelatorio(
-  dataset: DatasetTipo,
-  documento: string,
-  documentoLabel: string,
-  resultado: Record<string, unknown>
-): Promise<{ url: string; id: string; protocolo: string }> {
-  const id = gerarRelatorioId();
-  const emitidoEm = new Date().toISOString();
-  const protocolo = gerarProtocolo(id);
-
-  // Gera SHA-256 real de integridade
-  const hash = await gerarSha256(resultado, emitidoEm);
-
-  const payload: RelatorioPayload = {
-    dataset,
-    documento,
-    documentoLabel,
-    emitidoEm,
-    resultado,
-    hash,
-  };
-
-  const d = serializarDados(payload);
-  const url = `/relatorio/snc/${id}?d=${d}`;
-
-  return { url, id, protocolo };
+/** Documento de exemplo abre o relatório de exemplo; qualquer outro, a página que leva ao portal. */
+export function urlRelatorio(dataset: DatasetTipo, documento: string): string {
+  const doc = documento.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const comRestricao = EXEMPLOS_COM_RESTRICAO.includes(doc);
+  if (!comRestricao && !EXEMPLOS_SEM_RESTRICAO.includes(doc)) return "/relatorio/snc/no-portal";
+  if (SEM_EXEMPLO_PROPRIO.includes(dataset)) return "/relatorio/snc/exemplo";
+  return `/relatorio/snc/exemplo-${dataset}${comRestricao ? "-restricao" : ""}`;
 }
 
 // ─── Labels e metadados por dataset ──────────────────────────────────────────

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { HISTORICO_KM_MOCK_CLEAN, HISTORICO_KM_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -131,7 +131,7 @@ export function BuscaHistoricoKmPanel() {
     if (e.key === "Enter") handleBuscar();
   };
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const mockData = cenario === "clean" ? HISTORICO_KM_MOCK_CLEAN : HISTORICO_KM_MOCK_RESTRICTED;
     const placaSimulada = cenario === "clean" ? "XXX-0000" : "XXX-1111";
     // Popula o card do painel com os dados do mock (mesmo dado que aparece no relatório)
@@ -139,8 +139,7 @@ export function BuscaHistoricoKmPanel() {
     setResultado(mockData as unknown as ConsultaResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("historico-km", placaSimulada, "PLACA", mockData as unknown as Record<string, unknown>);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("historico-km", placaSimulada), "_blank");
   }, []);
 
   const hkm     = resultado?.historicoKm;
@@ -276,9 +275,8 @@ export function BuscaHistoricoKmPanel() {
               </span>
             </div>
             <button
-              onClick={async () => {
-                const { url } = await gerarUrlRelatorio("historico-km", placa, "PLACA", resultado as unknown as Record<string, unknown>);
-                window.open(url, "_blank");
+              onClick={() => {
+                window.open(urlRelatorio("historico-km", placa), "_blank");
               }}
               style={{
                 padding: "12px 24px", background: COR_ACCENT, color: "#0A1628",

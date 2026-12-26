@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { PROPRIETARIO_MOCK_CLEAN, PROPRIETARIO_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -176,7 +176,7 @@ export function BuscaProprietarioPanel() {
     if (e.key === "Enter") handleBuscar();
   };
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? PROPRIETARIO_MOCK_CLEAN : PROPRIETARIO_MOCK_RESTRICTED;
@@ -185,8 +185,7 @@ export function BuscaProprietarioPanel() {
     setResultado(mockData as unknown as ConsultaResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("proprietario", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("proprietario", placaSimulada), "_blank");
   }, []);
 
   const p = resultado?.proprietario;
@@ -359,12 +358,8 @@ export function BuscaProprietarioPanel() {
                 </a>
               )}
               <button
-                onClick={async () => {
-                  const { url } = await gerarUrlRelatorio(
-                    "proprietario", placa, "PLACA",
-                    resultado as unknown as Record<string, unknown>
-                  );
-                  window.open(url, "_blank");
+                onClick={() => {
+                  window.open(urlRelatorio("proprietario", placa), "_blank");
                 }}
                 style={{
                   padding: "12px 24px", background: "#D4A843", color: "#0a1628",

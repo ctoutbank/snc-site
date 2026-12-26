@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { FaixaExemplo } from '@/components/faixa-exemplo';
 
 export const metadata: Metadata = {
   title: 'SNC · Relatório Exemplo #9999',
@@ -169,7 +170,7 @@ export default function RelatorioExemploPage() {
       <div className="r-tb">
         <div className="left">
           <span className="ref">Documento <strong>Nº {protocol}</strong></span>
-          <span className="ref" style={{ opacity: 0.6 }}>Versão Digital · Autenticada</span>
+          <span className="ref" style={{ opacity: 0.6 }}>Exemplo · Dados fictícios</span>
         </div>
         <div className="right">
           <button type="button" className="r-btn" data-action="back">← Voltar</button>
@@ -218,20 +219,21 @@ export default function RelatorioExemploPage() {
 
       {/* RUNNING SIGNATURE — repete em toda página do PDF */}
       <div className="print-running-sig" aria-hidden="true">
-        <span className="lbl">§ SHA-256</span>
+        <span className="lbl">Exemplo · Dados fictícios</span>
         <span className="hash">e3b0c44298fc1c14…7852b855</span>
         <span className="lbl">PROTOCOLO {protocol}</span>
       </div>
 
       <div className="r-page">
         <div className="r-wm">SNC · DEMONSTRAÇÃO</div>
+        <FaixaExemplo />
 
         {/* HEADER */}
         <header className="r-head">
           <div className="r-head-top">
             <div className="r-brand-meta">
               <div className="t1">Sistema Nacional de Conformidade</div>
-              <div className="t2">Relatório oficial de consulta · Documento demonstrativo</div>
+              <div className="t2">Relatório de exemplo · Dados fictícios</div>
             </div>
             <div className="r-did">
               <div className="lbl">Protocolo SNC</div>
@@ -471,7 +473,7 @@ export default function RelatorioExemploPage() {
             </p>
           </div>
           <div className="right">
-            <div className="r-sig-seal">SNC<br />VALIDADO<br />2026</div>
+            <div className="r-sig-seal">SNC<br />EXEMPLO<br />2026</div>
             <div className="lbl">Emitente</div>
             <div className="nm">SNC</div>
             <div className="role">Sistema Nacional de Conformidade · SNC</div>

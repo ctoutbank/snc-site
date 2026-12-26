@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
+import { AGREGADOS_CHASSI_MOCK } from "@/lib/mocks";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 
 // ─── Tipos mapeados ───────────────────────────────────────────────────────────
@@ -137,38 +138,15 @@ export function BuscaAgregadosChassiPanel() {
     }
   }, [chassi, salvar]);
 
-  const handleExemplo = useCallback(async () => {
-    const chassiSimulado = "9BFZF55A0E8008912";
-    const mockData = {
-      veiculo: {
-        placa: "SDD4545",
-        marca_modelo: "VW/FOX 1.0 GII",
-        ano_fabricacao: "2012",
-        ano_modelo: "2013",
-        cor: "VERMELHA",
-        combustivel: "ALCOOL/GASOLINA",
-        chassi: chassiSimulado,
-        renavam: "00456789012",
-        motor: "CCC178906",
-        municipio: "CURITIBA",
-        uf: "PR",
-        especie: "PASSAGEIRO",
-        tipo: "AUTOMOVEL",
-        carroceria: "HATCH",
-        potencia: "76CV",
-        cilindrada: "999",
-        capacidade_passageiros: "5",
-        procedencia: "NACIONAL",
-      }
-    };
+  const handleExemplo = useCallback(() => {
+    const chassiSimulado = "9BWZZZ377VT000000";
     setChassi(chassiSimulado);
-    setResultado(mockData);
+    setResultado(AGREGADOS_CHASSI_MOCK);
     setErro(null);
     setIsFromHistory(false);
     
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("agregados-chassi", chassiSimulado, "CHASSI", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("agregados-chassi", chassiSimulado), "_blank");
   }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -203,7 +181,7 @@ export function BuscaAgregadosChassiPanel() {
               value={chassi}
               onChange={handleChange}
               onKeyDown={handleKeyDown}
-              placeholder="9BFZF55A0E8008912"
+              placeholder="9BWZZZ377VT000000"
               maxLength={17}
               style={{
                 width: "100%",
@@ -312,15 +290,9 @@ export function BuscaAgregadosChassiPanel() {
             </div>
             <button
               id="chassi-gerar-relatorio-btn"
-              onClick={async () => {
+              onClick={() => {
                 const clean = chassi.replace(/[^A-HJ-NPR-Z0-9]/g, "");
-                const { url } = await gerarUrlRelatorio(
-                  "agregados-chassi",
-                  clean,
-                  "CHASSI",
-                  resultado as unknown as Record<string, unknown>
-                );
-                window.open(url, "_blank");
+                window.open(urlRelatorio("agregados-chassi", clean), "_blank");
               }}
               style={isFromHistory ? {
                 padding: "12px 24px", background: "rgba(255,255,255,0.04)", color: "#cfd6df",

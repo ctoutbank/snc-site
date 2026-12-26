@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio, type DatasetTipo } from "@/lib/relatorio";
 import { DatePickerFlat } from "@/components/ui/date-picker-flat";
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
@@ -329,9 +329,8 @@ export function HistoricoConsultas({ historico, onCarregar, onLimpar, corAccent 
               {/* 6. Relatório (Botão Ver Relatório) - Centralizado */}
               <span style={{ display: "flex", justifyContent: "center" }}>
                 <button
-                  onClick={async () => {
-                    const { url } = await gerarUrlRelatorio(h.dataset as any, h.placa, h.dataset === "credito" ? "DOCUMENTO" : "PLACA", h.dados);
-                    window.open(url, "_blank");
+                  onClick={() => {
+                    window.open(urlRelatorio(h.dataset as DatasetTipo, h.placa), "_blank");
                   }}
                   className="hist-btn"
                   style={{

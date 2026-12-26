@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { LEILAO_MOCK_CLEAN, LEILAO_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -264,7 +264,7 @@ export function BuscaLeilaoScorePanel() {
     }
   }, [placa]);
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? LEILAO_MOCK_CLEAN : LEILAO_MOCK_RESTRICTED;
@@ -273,8 +273,7 @@ export function BuscaLeilaoScorePanel() {
     setResultado(mockData as unknown as LeilaoResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("leilao", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("leilao", placaSimulada), "_blank");
   }, []);
 
   const r = resultado;
@@ -424,10 +423,9 @@ export function BuscaLeilaoScorePanel() {
               </span>
             </div>
             <button
-              onClick={async () => {
+              onClick={() => {
                 const clean = placa.replace(/[^A-Z0-9]/g, "");
-                const { url } = await gerarUrlRelatorio("leilao", clean, "PLACA", r as unknown as Record<string, unknown>);
-                window.open(url, "_blank");
+                window.open(urlRelatorio("leilao", clean), "_blank");
               }}
               style={isFromHistory ? {
                 padding: "12px 24px", background: "rgba(255,255,255,0.04)", color: "#cfd6df",

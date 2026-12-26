@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 
 // ─── Tipos (alinhados com a resposta real da APIBrasil) ───────────────────────
 interface FIPEItem {
@@ -386,14 +386,8 @@ export function BuscaVeiculoPanel() {
           <div style={{ marginTop: 2, padding: "20px 0", display: "flex", justifyContent: "flex-end" }}>
             <button
               id="veiculo-gerar-relatorio-btn"
-              onClick={async () => {
-                const { url } = await gerarUrlRelatorio(
-                  "veiculo",
-                  placa,
-                  "PLACA",
-                  resultado as unknown as Record<string, unknown>
-                );
-                window.open(url, "_blank");
+              onClick={() => {
+                window.open(urlRelatorio("veiculo", placa), "_blank");
               }}
               style={{
                 padding: "14px 28px",

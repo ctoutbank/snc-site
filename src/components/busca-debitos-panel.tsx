@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { DEBITOS_V4_MOCK_CLEAN, DEBITOS_V4_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -155,7 +155,7 @@ export function BuscaDebitosPanel() {
     if (e.key === "Enter") handleBuscar();
   };
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? DEBITOS_V4_MOCK_CLEAN : DEBITOS_V4_MOCK_RESTRICTED;
@@ -164,8 +164,7 @@ export function BuscaDebitosPanel() {
     setResultado(mockData as unknown as DebitosResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("debitos", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("debitos", placaSimulada), "_blank");
   }, []);
 
   const r = resultado;
@@ -334,9 +333,8 @@ export function BuscaDebitosPanel() {
               </span>
             </div>
             <button
-              onClick={async () => {
-                const { url } = await gerarUrlRelatorio("debitos", placa.replace(/[^A-Z0-9]/g, ""), "PLACA", r as unknown as Record<string, unknown>);
-                window.open(url, "_blank");
+              onClick={() => {
+                window.open(urlRelatorio("debitos", placa.replace(/[^A-Z0-9]/g, "")), "_blank");
               }}
               style={{
                 padding: "12px 24px", background: COR_ACCENT, color: "#0a1628",

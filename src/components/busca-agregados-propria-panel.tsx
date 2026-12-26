@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
+import { AGREGADOS_MOCK } from "@/lib/mocks";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 
 // ─── Tipos mapeados ───────────────────────────────────────────────────────────
@@ -132,31 +133,15 @@ export function BuscaAgregadosPropriaPanel() {
     }
   }, [placa, salvar]);
 
-  const handleExemplo = useCallback(async () => {
-    const placaSimulada = "SDD-4545";
-    const mockData = {
-      veiculo: {
-        placa: "SDD4545",
-        marca_modelo: "VW/FOX 1.0 GII",
-        ano_fabricacao: "2012",
-        ano_modelo: "2013",
-        cor: "VERMELHA",
-        combustivel: "ALCOOL/GASOLINA",
-        chassi: "9BWZZZ377VT000000",
-        renavam: "00456789012",
-        motor: "CCC178906",
-        municipio: "CURITIBA",
-        uf: "PR"
-      }
-    };
+  const handleExemplo = useCallback(() => {
+    const placaSimulada = "XXX-0000";
     setPlaca(placaSimulada);
-    setResultado(mockData);
+    setResultado(AGREGADOS_MOCK);
     setErro(null);
     setIsFromHistory(false);
     
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("agregados-propria", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("agregados-propria", placaSimulada), "_blank");
   }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -300,15 +285,9 @@ export function BuscaAgregadosPropriaPanel() {
             </div>
             <button
               id="agregados-gerar-relatorio-btn"
-              onClick={async () => {
+              onClick={() => {
                 const clean = placa.replace(/[^A-Z0-9]/g, "");
-                const { url } = await gerarUrlRelatorio(
-                  "agregados-propria",
-                  clean,
-                  "PLACA",
-                  resultado as unknown as Record<string, unknown>
-                );
-                window.open(url, "_blank");
+                window.open(urlRelatorio("agregados-propria", clean), "_blank");
               }}
               style={isFromHistory ? {
                 padding: "12px 24px", background: "rgba(255,255,255,0.04)", color: "#cfd6df",

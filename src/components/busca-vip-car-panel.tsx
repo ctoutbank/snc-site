@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { gerarUrlRelatorio } from "@/lib/relatorio";
+import { urlRelatorio } from "@/lib/relatorio";
 import { useHistoricoConsultas, HistoricoConsultas } from "@/components/historico-consultas";
 import { VIP_CAR_MOCK_CLEAN, VIP_CAR_MOCK_RESTRICTED } from "@/lib/mocks";
 
@@ -189,7 +189,7 @@ export function BuscaVipCarPanel() {
     }
   }, [placa]);
 
-  const handleExemplo = useCallback(async (cenario: "clean" | "restricted") => {
+  const handleExemplo = useCallback((cenario: "clean" | "restricted") => {
     const isClean = cenario === "clean";
     const placaSimulada = isClean ? "XXX-0000" : "XXX-1111";
     const mockData = isClean ? VIP_CAR_MOCK_CLEAN : VIP_CAR_MOCK_RESTRICTED;
@@ -198,8 +198,7 @@ export function BuscaVipCarPanel() {
     setResultado(mockData as unknown as VipCarResult);
     setErro(null);
     // Abre o relatório em nova aba
-    const { url } = await gerarUrlRelatorio("vip-car", placaSimulada, "PLACA", mockData);
-    window.open(url, "_blank");
+    window.open(urlRelatorio("vip-car", placaSimulada), "_blank");
   }, []);
 
   const r = resultado;
@@ -341,10 +340,9 @@ export function BuscaVipCarPanel() {
               </span>
             </div>
             <button
-              onClick={async () => {
+              onClick={() => {
                 const clean = placa.replace(/[^A-Z0-9]/g, "");
-                const { url } = await gerarUrlRelatorio("vip-car", clean, "PLACA", r as unknown as Record<string, unknown>);
-                window.open(url, "_blank");
+                window.open(urlRelatorio("vip-car", clean), "_blank");
               }}
               style={{
                 padding: "12px 24px", background: COR_ACCENT, color: "#0a1628",
